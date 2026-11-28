@@ -38,7 +38,11 @@
     <value>Register</value>
   </data>
   <data name="FooterRights" xml:space="preserve">
+<<<<<<< HEAD
     <value>Mosque Community Management Portal • 2026 Masjid Al-Ehsan. All rights reserved.</value>
+=======
+    <value>Mosque Community Management Portal • 2026 All rights reserved.</value>
+>>>>>>> deployment/azure-prod
   </data>
   <data name="MemberDirectory" xml:space="preserve">
   <value>Member Directory</value>

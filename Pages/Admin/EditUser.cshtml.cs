@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using MosqueRegistrationApp.Models;
-using MosqueRegistrationApp.Services; // Namespace for IR2StorageService
+using MosqueRegistrationApp.Services;
 
 namespace MosqueRegistrationApp.Pages.Admin
 {
@@ -15,30 +15,30 @@ namespace MosqueRegistrationApp.Pages.Admin
     public class EditUserModel : PageModel
     {
         private readonly UserManager<ApplicationUser> _userManager;
-        private readonly IR2StorageService _r2Storage; // 1. Add reference to R2 service
+        private readonly IR2StorageService _r2Storage;
 
         public EditUserModel(
             UserManager<ApplicationUser> userManager,
-            IR2StorageService r2Storage) // 2. Inject via constructor
+            IR2StorageService r2Storage)
         {
             _userManager = userManager;
             _r2Storage = r2Storage;
         }
 
         [BindProperty]
-        public InputModel Input { get; set; }
+        public InputModel Input { get; set; } = new();
 
         public class InputModel
         {
-            public string Id { get; set; }
-            public string FullName { get; set; }
-            public string IcNumber { get; set; }
-            public string PhoneNumber { get; set; }
-            public string CurrentAddress { get; set; }
-            public string MaritalStatus { get; set; }
+            public string Id { get; set; } = string.Empty;
+            public string FullName { get; set; } = string.Empty;
+            public string IcNumber { get; set; } = string.Empty;
+            public string PhoneNumber { get; set; } = string.Empty;
+            public string CurrentAddress { get; set; } = string.Empty;
+            public string MaritalStatus { get; set; } = string.Empty;
             public int ResidencyDurationYears { get; set; }
-            public string ExistingImagePath { get; set; }
-            public IFormFile NewProofOfResidency { get; set; }
+            public string? ExistingImagePath { get; set; }
+            public IFormFile? NewProofOfResidency { get; set; }
         }
 
         public async Task<IActionResult> OnGetAsync(string id)
@@ -85,10 +85,19 @@ namespace MosqueRegistrationApp.Pages.Admin
             user.MaritalStatus = Input.MaritalStatus;
             user.ResidencyDurationYears = Input.ResidencyDurationYears;
 
+            // Only replace the file if a new one was actually uploaded
             if (Input.NewProofOfResidency != null && Input.NewProofOfResidency.Length > 0)
             {
-                // 3. Upload directly to Cloudflare R2 instead of local wwwroot/uploads
+                string? oldImagePath = user.ProofOfResidencyImagePath;
+
+                // Upload the new proof to Cloudflare R2
                 user.ProofOfResidencyImagePath = await _r2Storage.UploadFileAsync(Input.NewProofOfResidency);
+
+                // Clean up the replaced file from R2
+                if (!string.IsNullOrEmpty(oldImagePath))
+                {
+                    await _r2Storage.DeleteFileAsync(oldImagePath);
+                }
             }
 
             var result = await _userManager.UpdateAsync(user);
@@ -101,6 +110,9 @@ namespace MosqueRegistrationApp.Pages.Admin
             {
                 ModelState.AddModelError(string.Empty, error.Description);
             }
+
+            // Re-populate ExistingImagePath from DB if update fails so the view link stays intact
+            Input.ExistingImagePath = user.ProofOfResidencyImagePath;
             return Page();
         }
     }
