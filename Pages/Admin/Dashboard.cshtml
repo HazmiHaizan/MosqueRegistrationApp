@@ -5,318 +5,421 @@
 
 @{ 
     ViewData["Title"] = Localizer["PageTitle"]; 
+
+    // Shows the English text until the key is added to the .resx files
+    string T(string key, string fallback)
+    {
+        var text = Localizer.GetString(key);
+        return text.ResourceNotFound ? fallback : text.Value;
+    }
+
+    var messages = new Dictionary<string, string>
+    {
+        ["MsgApproved"] = "Member approved.",
+        ["MsgRejected"] = "Registration rejected.",
+        ["MsgPromoted"] = "User upgraded to Super User.",
+        ["MsgDemoted"] = "User changed to standard user.",
+        ["MsgProtected"] = "Admin accounts can't be changed here.",
+        ["MsgFailed"] = "The change couldn't be saved. Refresh the page and try again."
+    };
+
+    var tabs = new[]
+    {
+        (Value: "All", Label: "FilterAllStatuses", Count: Model.AllCount),
+        (Value: "Pending", Label: "FilterPending", Count: Model.PendingCount),
+        (Value: "Approved", Label: "FilterApproved", Count: Model.ApprovedCount),
+        (Value: "Rejected", Label: "FilterRejected", Count: Model.RejectedCount)
+    };
 }
 
-<!-- Header & Export Action -->
-<div class="row align-items-center mb-3 mb-md-4 g-2">
-    <div class="col-12 col-md-8">
-        <h2 class="fw-bold mb-1 fs-4 fs-md-2" style="color: var(--primary-emerald);">
-            <i class="bi bi-shield-check text-gold me-2"></i>@Localizer["PortalTitle"]
-        </h2>
-        <p class="text-muted mb-0 small fs-6">@Localizer["PortalDescription"]</p>
-    </div>
-    <div class="col-12 col-md-4 text-md-end mt-2 mt-md-0">
-        <form method="post" asp-page-handler="ExportCsv">
+<div class="admin-dashboard">
+
+    <!-- Header & Export Action -->
+    <div class="dash-header">
+        <div class="dash-heading">
+            <span class="dash-mark" aria-hidden="true"><i class="bi bi-shield-check"></i></span>
+            <div>
+                <h1 class="dash-title">@Localizer["PortalTitle"]</h1>
+                <p class="dash-description">@Localizer["PortalDescription"]</p>
+            </div>
+        </div>
+        <form method="post" asp-page-handler="ExportCsv" class="dash-export">
             <input type="hidden" name="SearchTerm" value="@Model.SearchTerm" />
             <input type="hidden" name="StatusFilter" value="@Model.StatusFilter" />
-            <button type="submit" class="btn btn-gold shadow-sm w-100 w-md-auto py-2">
-                <i class="bi bi-file-earmark-spreadsheet me-1"></i> @Localizer["ExportCsvButton"]
+            <button type="submit" class="btn btn-gold w-100">
+                <i class="bi bi-file-earmark-spreadsheet me-1" aria-hidden="true"></i> @Localizer["ExportCsvButton"]
             </button>
         </form>
     </div>
-</div>
 
-<!-- Search & Filter Card -->
-<div class="card card-custom p-3 mb-3 mb-md-4 shadow-sm border-0">
-    <form method="get" class="row g-2 g-md-3">
-        <div class="col-12 col-md-6">
-            <div class="input-group input-group-lg-mobile">
-                <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
-                <input type="text" 
-                       asp-for="SearchTerm" 
-                       class="form-control border-start-0 fs-6" 
-                       placeholder="@Localizer["SearchPlaceholder"]" />
-            </div>
+    <!-- Result of the last action -->
+    @if (Model.MessageKey != null && messages.ContainsKey(Model.MessageKey))
+    {
+        <div class="dash-alert @(Model.MessageIsError ? "dash-alert-error" : "")" role="@(Model.MessageIsError ? "alert" : "status")">
+            <i class="bi @(Model.MessageIsError ? "bi-exclamation-triangle" : "bi-check-circle")" aria-hidden="true"></i>
+            <span>@T(Model.MessageKey, messages[Model.MessageKey])</span>
         </div>
-        <div class="col-12 col-md-3">
-            <select asp-for="StatusFilter" class="form-select fs-6">
-                <option value="All">@Localizer["FilterAllStatuses"]</option>
-                <option value="Pending">@Localizer["FilterPending"]</option>
-                <option value="Approved">@Localizer["FilterApproved"]</option>
-                <option value="Rejected">@Localizer["FilterRejected"]</option>
-            </select>
-        </div>
-        <div class="col-12 col-md-3 d-flex gap-2">
-            <button type="submit" class="btn btn-emerald flex-grow-1 py-2 fs-6">@Localizer["FilterButton"]</button>
-            <a asp-page="/Admin/Dashboard" class="btn btn-outline-secondary flex-grow-1 flex-md-grow-0 py-2 fs-6">@Localizer["ResetButton"]</a>
-        </div>
-    </form>
-</div>
+    }
 
-<!-- Member Directory Container -->
-<div class="card card-custom overflow-hidden shadow-sm border-0 mb-4">
-    <div class="card-header card-header-emerald d-flex justify-content-between align-items-center py-3 px-3">
-        <h5 class="mb-0 fw-semibold fs-6 fs-md-5"><i class="bi bi-people me-2"></i>@Localizer["TableHeaderTitle"]</h5>
-        <span class="badge bg-white text-dark fw-bold px-2 py-1 fs-7">@Localizer["TotalLabel"]: @(Model.RegisteredUsers?.Count ?? 0)</span>
-    </div>
-    
-    <div class="card-body p-0">
-        @if (Model.RegisteredUsers != null && Model.RegisteredUsers.Count > 0)
+    <!-- Status tabs with live counts -->
+    <nav class="status-tabs" aria-label="@Localizer["ColumnStatus"]">
+        @foreach (var tab in tabs)
         {
-            <!-- 1. DESKTOP VIEW: Data Table (visible on medium screens and up) -->
-            <div class="table-responsive d-none d-md-block">
-                <table class="table table-custom align-middle mb-0">
-                    <thead>
-                        <tr>
-                            <th class="ps-3 text-nowrap">@Localizer["ColumnFullName"]</th>
-                            <th class="text-nowrap">@Localizer["ColumnIcNumber"]</th>
-                            <th class="text-nowrap">@Localizer["ColumnPhoneNumber"]</th>
-                            <th class="text-nowrap">@Localizer["ColumnAddress"]</th>
-                            <th class="text-nowrap">Role / Tier</th>
-                            <th class="text-nowrap">@Localizer["ColumnProofDocument"]</th>
-                            <th class="text-nowrap">@Localizer["ColumnStatus"]</th>
-                            <th class="text-end pe-3 text-nowrap">@Localizer["ColumnActions"]</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var item in Model.RegisteredUsers)
-                        {
-                            <tr>
-                                <td class="ps-3 fw-medium text-nowrap">@item.User.FullName</td>
-                                <td class="text-nowrap"><code>@item.User.IcNumber</code></td>
-                                <td class="text-nowrap">
-                                    @if (!string.IsNullOrEmpty(item.User.PhoneNumber))
-                                    {
-                                        <a href="tel:@item.User.PhoneNumber" class="text-decoration-none">
-                                            <i class="bi bi-telephone me-1 text-muted"></i>@item.User.PhoneNumber
-                                        </a>
-                                    }
-                                    else
-                                    {
-                                        <span class="text-muted small">N/A</span>
-                                    }
-                                </td>
-                                <td><small class="text-muted">@item.User.CurrentAddress</small></td>
-                                <td class="text-nowrap">
-                                    @if (item.IsAdmin)
-                                    {
-                                        <span class="badge bg-danger text-white">Admin</span>
-                                    }
-                                    else if (item.IsSuperUser)
-                                    {
-                                        <span class="badge bg-info text-dark">Super User</span>
-                                    }
-                                    else
-                                    {
-                                        <span class="badge bg-secondary">User</span>
-                                    }
-                                </td>
-                                <td class="text-nowrap">
-                                    @if (!string.IsNullOrEmpty(item.User.ProofOfResidencyImagePath))
-                                    {
-                                        <a href="@item.User.ProofOfResidencyImagePath" target="_blank" class="btn btn-sm btn-outline-success rounded-pill">
-                                            <i class="bi bi-file-image me-1"></i> @Localizer["ViewProofButton"]
-                                        </a>
-                                    }
-                                </td>
-                                <td class="text-nowrap">
-                                    @if (item.User.ApprovalStatus == "Approved")
-                                    {
-                                        <span class="badge-approved text-nowrap d-inline-flex align-items-center"><i class="bi bi-check-circle me-1"></i> @Localizer["StatusApproved"]</span>
-                                    }
-                                    else if (item.User.ApprovalStatus == "Rejected")
-                                    {
-                                        <span class="badge-rejected text-nowrap d-inline-flex align-items-center"><i class="bi bi-x-circle me-1"></i> @Localizer["StatusRejected"]</span>
-                                    }
-                                    else
-                                    {
-                                        <span class="badge-pending text-nowrap d-inline-flex align-items-center"><i class="bi bi-hourglass-split me-1"></i> @Localizer["StatusPending"]</span>
-                                    }
-                                </td>
-                                <td class="text-end pe-3">
-                                    @if (!item.IsAdmin)
-                                    {
-                                        <div class="d-inline-flex align-items-center justify-content-end gap-1 flex-nowrap">
-                                            <!-- Toggle Super User Button -->
-                                            <form method="post" asp-page-handler="ToggleSuperUser" class="d-inline">
-                                                <input type="hidden" name="userId" value="@item.User.Id" />
-                                                <input type="hidden" name="SearchTerm" value="@Model.SearchTerm" />
-                                                <input type="hidden" name="StatusFilter" value="@Model.StatusFilter" />
-                                                @if (item.IsSuperUser)
-                                                {
-                                                    <button type="submit" class="btn btn-sm btn-outline-warning rounded-circle p-1 d-inline-flex align-items-center justify-content-center" style="width: 31px; height: 31px;" onclick="return confirm('Demote this user to standard user?');" title="Demote to User">
-                                                        <i class="bi bi-arrow-down-circle fs-6"></i>
-                                                    </button>
-                                                }
-                                                else
-                                                {
-                                                    <button type="submit" class="btn btn-sm btn-outline-info rounded-circle p-1 d-inline-flex align-items-center justify-content-center" style="width: 31px; height: 31px;" onclick="return confirm('Upgrade this user to Super User?');" title="Promote to Super User">
-                                                        <i class="bi bi-arrow-up-circle fs-6"></i>
-                                                    </button>
-                                                }
-                                            </form>
+            var isCurrent = Model.StatusFilter == tab.Value;
+            <a href="@Url.Page("/Admin/Dashboard", new { Model.SearchTerm, StatusFilter = tab.Value })"
+               class="status-tab status-tab-@(tab.Value.ToLowerInvariant()) @(isCurrent ? "is-current" : "")"
+               aria-current="@(isCurrent ? "page" : null)">
+                <span class="status-tab-count">@tab.Count</span>
+                <span class="status-tab-label">@Localizer[tab.Label]</span>
+            </a>
+        }
+    </nav>
 
-                                            <!-- Approve Button -->
-                                            <form method="post" asp-page-handler="UpdateStatus" class="d-inline">
-                                                <input type="hidden" name="userId" value="@item.User.Id" />
-                                                <input type="hidden" name="status" value="Approved" />
-                                                <input type="hidden" name="SearchTerm" value="@Model.SearchTerm" />
-                                                <input type="hidden" name="StatusFilter" value="@Model.StatusFilter" />
-                                                <button type="submit" class="btn btn-sm btn-success rounded-pill px-2.5">@Localizer["ActionApprove"]</button>
-                                            </form>
-
-                                            <!-- Reject Button -->
-                                            <form method="post" asp-page-handler="UpdateStatus" class="d-inline">
-                                                <input type="hidden" name="userId" value="@item.User.Id" />
-                                                <input type="hidden" name="status" value="Rejected" />
-                                                <input type="hidden" name="SearchTerm" value="@Model.SearchTerm" />
-                                                <input type="hidden" name="StatusFilter" value="@Model.StatusFilter" />
-                                                <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-2.5">@Localizer["ActionReject"]</button>
-                                            </form>
-
-                                            <!-- Edit Button -->
-                                            <a asp-page="/Admin/EditUser" asp-route-id="@item.User.Id" class="btn btn-sm btn-outline-secondary rounded-pill px-2.5">
-                                                <i class="bi bi-pencil me-1"></i>@Localizer["ActionEdit"]
-                                            </a>
-
-                                            <!-- Delete Button -->
-                                            <a asp-page="/Admin/DeleteUser" asp-route-id="@item.User.Id" class="btn btn-sm btn-danger rounded-pill px-2.5">
-                                                <i class="bi bi-trash me-1"></i>@Localizer["ActionDelete"]
-                                            </a>
-                                        </div>
-                                    }
-                                    else
-                                    {
-                                        <span class="text-muted small fst-italic text-nowrap">Protected Account</span>
-                                    }
-                                </td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
+    <!-- Search Toolbar -->
+    <div class="card card-custom dash-toolbar">
+        <form method="get" class="row g-2">
+            <input type="hidden" name="StatusFilter" value="@Model.StatusFilter" />
+            <div class="col-12 col-md-9">
+                <div class="input-group dash-search">
+                    <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
+                    <input type="text" 
+                           asp-for="SearchTerm" 
+                           class="form-control" 
+                           placeholder="@Localizer["SearchPlaceholder"]"
+                           aria-label="@Localizer["SearchPlaceholder"]" />
+                </div>
             </div>
+            <div class="col-12 col-md-3 d-flex gap-2">
+                <button type="submit" class="btn btn-emerald flex-grow-1">@Localizer["FilterButton"]</button>
+                <a asp-page="/Admin/Dashboard" class="btn btn-quiet flex-grow-1 flex-md-grow-0">@Localizer["ResetButton"]</a>
+            </div>
+        </form>
+    </div>
 
-            <!-- 2. MOBILE VIEW: Stacked Cards List (visible on mobile screens) -->
-            <div class="d-md-none p-2">
-                @foreach (var item in Model.RegisteredUsers)
-                {
-                    <div class="card mb-2 border shadow-sm rounded-3">
-                        <div class="card-body p-3">
-                            <div class="d-flex justify-content-between align-items-start mb-2">
-                                <div>
-                                    <h6 class="fw-bold mb-0 text-dark">@item.User.FullName</h6>
-                                    <small class="text-muted"><code class="fs-7">@item.User.IcNumber</code></small>
+    <!-- Member Directory -->
+    <section class="card card-custom dash-directory">
+        <div class="directory-header">
+            <h2 class="directory-title"><i class="bi bi-people me-2" aria-hidden="true"></i>@Localizer["TableHeaderTitle"]</h2>
+            <span class="directory-count">@Localizer["TotalLabel"]: @Model.TotalCount</span>
+        </div>
+
+        <div class="card-body p-0">
+            @if (Model.RegisteredUsers != null && Model.RegisteredUsers.Count > 0)
+            {
+                <!-- 1. WIDE SCREENS: Data Table (1200px and up) -->
+                <div class="table-responsive d-none d-xl-block">
+                    <table class="table table-custom align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th scope="col">
+                                    @Localizer["ColumnFullName"]
+                                    <span class="th-sub">@Localizer["ColumnIcNumber"]</span>
+                                </th>
+                                <th scope="col">
+                                    @Localizer["ColumnPhoneNumber"]
+                                    <span class="th-sub">@Localizer["ColumnAddress"]</span>
+                                </th>
+                                <th scope="col">@T("RoleHeader", "Role / Tier")</th>
+                                <th scope="col">@Localizer["ColumnProofDocument"]</th>
+                                <th scope="col">@Localizer["ColumnStatus"]</th>
+                                <th scope="col" class="text-end">@Localizer["ColumnActions"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.RegisteredUsers)
+                            {
+                                var isApproved = item.User.ApprovalStatus == "Approved";
+                                var isRejected = item.User.ApprovalStatus == "Rejected";
+
+                                <tr class="member">
+                                    <td class="cell-member">
+                                        <span class="member-name">@item.User.FullName</span>
+                                        <span class="member-ic">@item.User.IcNumber</span>
+                                    </td>
+                                    <td class="cell-contact">
+                                        @if (!string.IsNullOrEmpty(item.User.PhoneNumber))
+                                        {
+                                            <a href="tel:@item.User.PhoneNumber" class="member-phone">
+                                                <i class="bi bi-telephone me-1" aria-hidden="true"></i>@item.User.PhoneNumber
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <span class="member-phone text-muted">@T("NotAvailable", "N/A")</span>
+                                        }
+                                        <span class="member-address">@item.User.CurrentAddress</span>
+                                    </td>
+                                    <td class="text-nowrap">
+                                        @if (item.IsAdmin)
+                                        {
+                                            <span class="role-badge role-admin">@T("RoleAdmin", "Admin")</span>
+                                        }
+                                        else if (item.IsSuperUser)
+                                        {
+                                            <span class="role-badge role-super">@T("RoleSuperUser", "Super User")</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="role-badge role-user">@T("RoleUser", "User")</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(item.User.ProofOfResidencyImagePath))
+                                        {
+                                            <a href="@item.User.ProofOfResidencyImagePath" target="_blank" rel="noopener" class="proof-link">
+                                                <i class="bi bi-file-image me-1" aria-hidden="true"></i> @Localizer["ViewProofButton"]
+                                            </a>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (item.User.ApprovalStatus == "Approved")
+                                        {
+                                            <span class="badge-approved status-badge"><i class="bi bi-check-circle me-1" aria-hidden="true"></i> @Localizer["StatusApproved"]</span>
+                                        }
+                                        else if (item.User.ApprovalStatus == "Rejected")
+                                        {
+                                            <span class="badge-rejected status-badge"><i class="bi bi-x-circle me-1" aria-hidden="true"></i> @Localizer["StatusRejected"]</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge-pending status-badge"><i class="bi bi-hourglass-split me-1" aria-hidden="true"></i> @Localizer["StatusPending"]</span>
+                                        }
+                                    </td>
+                                    <td class="cell-actions">
+                                        @if (!item.IsAdmin)
+                                        {
+                                            <div class="row-actions">
+                                                <div class="row-decision">
+                                                    @if (!isApproved)
+                                                    {
+                                                        <!-- Approve Button -->
+                                                        <form method="post" asp-page-handler="UpdateStatus">
+                                                            <input type="hidden" name="userId" value="@item.User.Id" />
+                                                            <input type="hidden" name="PageNumber" value="@Model.PageNumber" />
+                                                            <input type="hidden" name="status" value="Approved" />
+                                                            <input type="hidden" name="SearchTerm" value="@Model.SearchTerm" />
+                                                            <input type="hidden" name="StatusFilter" value="@Model.StatusFilter" />
+                                                            <button type="submit" class="btn btn-sm btn-approve">@Localizer["ActionApprove"]</button>
+                                                        </form>
+                                                    }
+
+                                                    @if (!isRejected)
+                                                    {
+                                                        <!-- Reject Button -->
+                                                        <form method="post" asp-page-handler="UpdateStatus">
+                                                            <input type="hidden" name="userId" value="@item.User.Id" />
+                                                            <input type="hidden" name="PageNumber" value="@Model.PageNumber" />
+                                                            <input type="hidden" name="status" value="Rejected" />
+                                                            <input type="hidden" name="SearchTerm" value="@Model.SearchTerm" />
+                                                            <input type="hidden" name="StatusFilter" value="@Model.StatusFilter" />
+                                                            <button type="submit" class="btn btn-sm btn-reject" data-confirm="@T("ConfirmReject", "Reject this registration?")" onclick="return confirm(this.dataset.confirm);">@Localizer["ActionReject"]</button>
+                                                        </form>
+                                                    }
+                                                </div>
+
+                                                <div class="row-tools">
+                                                    <!-- Toggle Super User Button -->
+                                                    <form method="post" asp-page-handler="ToggleSuperUser">
+                                                        <input type="hidden" name="userId" value="@item.User.Id" />
+                                                        <input type="hidden" name="PageNumber" value="@Model.PageNumber" />
+                                                        <input type="hidden" name="SearchTerm" value="@Model.SearchTerm" />
+                                                        <input type="hidden" name="StatusFilter" value="@Model.StatusFilter" />
+                                                        <input type="hidden" name="makeSuperUser" value="@(item.IsSuperUser ? "false" : "true")" />
+                                                        @if (item.IsSuperUser)
+                                                        {
+                                                            <button type="submit" class="btn btn-sm btn-icon btn-quiet" data-confirm="@T("ConfirmDemote", "Demote this user to standard user?")" onclick="return confirm(this.dataset.confirm);" title="@T("DemoteTitle", "Demote to User")" aria-label="@T("DemoteTitle", "Demote to User")">
+                                                                <i class="bi bi-arrow-down-circle" aria-hidden="true"></i>
+                                                            </button>
+                                                        }
+                                                        else
+                                                        {
+                                                            <button type="submit" class="btn btn-sm btn-icon btn-quiet" data-confirm="@T("ConfirmPromote", "Upgrade this user to Super User?")" onclick="return confirm(this.dataset.confirm);" title="@T("PromoteTitle", "Promote to Super User")" aria-label="@T("PromoteTitle", "Promote to Super User")">
+                                                                <i class="bi bi-arrow-up-circle" aria-hidden="true"></i>
+                                                            </button>
+                                                        }
+                                                    </form>
+
+                                                    <!-- Edit Button -->
+                                                    <a asp-page="/Admin/EditUser" asp-route-id="@item.User.Id" class="btn btn-sm btn-icon btn-quiet" title="@Localizer["ActionEdit"]">
+                                                        <i class="bi bi-pencil" aria-hidden="true"></i><span class="visually-hidden">@Localizer["ActionEdit"]</span>
+                                                    </a>
+
+                                                    <!-- Delete Button -->
+                                                    <a asp-page="/Admin/DeleteUser" asp-route-id="@item.User.Id" class="btn btn-sm btn-icon btn-quiet-danger" title="@Localizer["ActionDelete"]">
+                                                        <i class="bi bi-trash" aria-hidden="true"></i><span class="visually-hidden">@Localizer["ActionDelete"]</span>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <span class="protected-note"><i class="bi bi-lock me-1" aria-hidden="true"></i>@T("ProtectedAccount", "Protected Account")</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 2. PHONES & TABLETS: Member Cards (below 1200px) -->
+                <div class="member-grid d-xl-none">
+                    @foreach (var item in Model.RegisteredUsers)
+                    {
+                        var isApproved = item.User.ApprovalStatus == "Approved";
+                        var isRejected = item.User.ApprovalStatus == "Rejected";
+
+                        <article class="member member-card">
+                            <div class="member-card-top">
+                                <div class="min-w-0">
+                                    <h3 class="member-name">@item.User.FullName</h3>
+                                    <span class="member-ic">@item.User.IcNumber</span>
                                 </div>
-                                <div class="text-end">
+                                <div class="member-badges">
                                     @if (item.IsAdmin)
                                     {
-                                        <span class="badge bg-danger text-white small mb-1 d-block">Admin</span>
+                                        <span class="role-badge role-admin">@T("RoleAdmin", "Admin")</span>
                                     }
                                     else if (item.IsSuperUser)
                                     {
-                                        <span class="badge bg-info text-dark small mb-1 d-block">Super User</span>
+                                        <span class="role-badge role-super">@T("RoleSuperUser", "Super User")</span>
                                     }
 
                                     @if (item.User.ApprovalStatus == "Approved")
                                     {
-                                        <span class="badge-approved small text-nowrap"><i class="bi bi-check-circle me-1"></i> @Localizer["StatusApproved"]</span>
+                                        <span class="badge-approved status-badge"><i class="bi bi-check-circle me-1" aria-hidden="true"></i> @Localizer["StatusApproved"]</span>
                                     }
                                     else if (item.User.ApprovalStatus == "Rejected")
                                     {
-                                        <span class="badge-rejected small text-nowrap"><i class="bi bi-x-circle me-1"></i> @Localizer["StatusRejected"]</span>
+                                        <span class="badge-rejected status-badge"><i class="bi bi-x-circle me-1" aria-hidden="true"></i> @Localizer["StatusRejected"]</span>
                                     }
                                     else
                                     {
-                                        <span class="badge-pending small text-nowrap"><i class="bi bi-hourglass-split me-1"></i> @Localizer["StatusPending"]</span>
+                                        <span class="badge-pending status-badge"><i class="bi bi-hourglass-split me-1" aria-hidden="true"></i> @Localizer["StatusPending"]</span>
                                     }
                                 </div>
                             </div>
 
-                            <p class="small text-muted mb-1">
-                                <i class="bi bi-telephone me-1"></i>
-                                @if (!string.IsNullOrEmpty(item.User.PhoneNumber))
-                                {
-                                    <a href="tel:@item.User.PhoneNumber" class="text-decoration-none">@item.User.PhoneNumber</a>
-                                }
-                                else
-                                {
-                                    <span>N/A</span>
-                                }
-                            </p>
-                            <p class="small text-muted mb-2"><i class="bi bi-geo-alt me-1"></i>@item.User.CurrentAddress</p>
+                            <div class="member-details">
+                                <p>
+                                    <i class="bi bi-telephone" aria-hidden="true"></i>
+                                    @if (!string.IsNullOrEmpty(item.User.PhoneNumber))
+                                    {
+                                        <a href="tel:@item.User.PhoneNumber" class="member-phone">@item.User.PhoneNumber</a>
+                                    }
+                                    else
+                                    {
+                                        <span>@T("NotAvailable", "N/A")</span>
+                                    }
+                                </p>
+                                <p><i class="bi bi-geo-alt" aria-hidden="true"></i><span>@item.User.CurrentAddress</span></p>
 
-                            @if (!string.IsNullOrEmpty(item.User.ProofOfResidencyImagePath))
-                            {
-                                <div class="mb-3">
-                                    <a href="@item.User.ProofOfResidencyImagePath" target="_blank" class="btn btn-sm btn-outline-success rounded-pill w-100 py-1">
-                                        <i class="bi bi-file-image me-1"></i> @Localizer["ViewProofButton"]
-                                    </a>
-                                </div>
-                            }
+                                @if (!string.IsNullOrEmpty(item.User.ProofOfResidencyImagePath))
+                                {
+                                    <p>
+                                        <i class="bi bi-file-image" aria-hidden="true"></i>
+                                        <a href="@item.User.ProofOfResidencyImagePath" target="_blank" rel="noopener" class="proof-link">@Localizer["ViewProofButton"]</a>
+                                    </p>
+                                }
+                            </div>
 
-                            <div class="d-flex flex-wrap gap-2 pt-2 border-top">
+                            <div class="card-actions">
                                 @if (!item.IsAdmin)
                                 {
+                                    if (!isApproved)
+                                    {
+                                        <form method="post" asp-page-handler="UpdateStatus" class="@(isRejected ? "span-6" : "span-3")">
+                                            <input type="hidden" name="userId" value="@item.User.Id" />
+                                            <input type="hidden" name="PageNumber" value="@Model.PageNumber" />
+                                            <input type="hidden" name="status" value="Approved" />
+                                            <input type="hidden" name="SearchTerm" value="@Model.SearchTerm" />
+                                            <input type="hidden" name="StatusFilter" value="@Model.StatusFilter" />
+                                            <button type="submit" class="btn btn-approve w-100">
+                                                <i class="bi bi-check-lg me-1" aria-hidden="true"></i>@Localizer["ActionApprove"]
+                                            </button>
+                                        </form>
+                                    }
+                                    if (!isRejected)
+                                    {
+                                        <form method="post" asp-page-handler="UpdateStatus" class="@(isApproved ? "span-6" : "span-3")">
+                                            <input type="hidden" name="userId" value="@item.User.Id" />
+                                            <input type="hidden" name="PageNumber" value="@Model.PageNumber" />
+                                            <input type="hidden" name="status" value="Rejected" />
+                                            <input type="hidden" name="SearchTerm" value="@Model.SearchTerm" />
+                                            <input type="hidden" name="StatusFilter" value="@Model.StatusFilter" />
+                                            <button type="submit" class="btn btn-reject w-100" data-confirm="@T("ConfirmReject", "Reject this registration?")" onclick="return confirm(this.dataset.confirm);">
+                                                <i class="bi bi-x-lg me-1" aria-hidden="true"></i>@Localizer["ActionReject"]
+                                            </button>
+                                        </form>
+                                    }
+
                                     <!-- Mobile Toggle Super User -->
-                                    <form method="post" asp-page-handler="ToggleSuperUser" class="w-100">
+                                    <form method="post" asp-page-handler="ToggleSuperUser" class="span-6">
                                         <input type="hidden" name="userId" value="@item.User.Id" />
+                                        <input type="hidden" name="PageNumber" value="@Model.PageNumber" />
                                         <input type="hidden" name="SearchTerm" value="@Model.SearchTerm" />
                                         <input type="hidden" name="StatusFilter" value="@Model.StatusFilter" />
+                                        <input type="hidden" name="makeSuperUser" value="@(item.IsSuperUser ? "false" : "true")" />
                                         @if (item.IsSuperUser)
                                         {
-                                            <button type="submit" class="btn btn-sm btn-outline-warning rounded-pill w-100 py-1.5 fw-semibold" onclick="return confirm('Demote this user to standard user?');">
-                                                <i class="bi bi-arrow-down-circle me-1"></i> Demote to Standard User
+                                            <button type="submit" class="btn btn-quiet w-100" data-confirm="@T("ConfirmDemote", "Demote this user to standard user?")" onclick="return confirm(this.dataset.confirm);">
+                                                <i class="bi bi-arrow-down-circle me-1" aria-hidden="true"></i> @T("DemoteButton", "Demote to Standard User")
                                             </button>
                                         }
                                         else
                                         {
-                                            <button type="submit" class="btn btn-sm btn-outline-info rounded-pill w-100 py-1.5 fw-semibold" onclick="return confirm('Upgrade this user to Super User?');">
-                                                <i class="bi bi-arrow-up-circle me-1"></i> Make Super User
+                                            <button type="submit" class="btn btn-quiet w-100" data-confirm="@T("ConfirmPromote", "Upgrade this user to Super User?")" onclick="return confirm(this.dataset.confirm);">
+                                                <i class="bi bi-arrow-up-circle me-1" aria-hidden="true"></i> @T("MakeSuperUserButton", "Make Super User")
                                             </button>
                                         }
                                     </form>
 
-                                    <form method="post" asp-page-handler="UpdateStatus" class="flex-grow-1">
-                                        <input type="hidden" name="userId" value="@item.User.Id" />
-                                        <input type="hidden" name="status" value="Approved" />
-                                        <input type="hidden" name="SearchTerm" value="@Model.SearchTerm" />
-                                        <input type="hidden" name="StatusFilter" value="@Model.StatusFilter" />
-                                        <button type="submit" class="btn btn-sm btn-success rounded-pill w-100 py-2 fw-semibold">
-                                            <i class="bi bi-check-lg me-1"></i>@Localizer["ActionApprove"]
-                                        </button>
-                                    </form>
-                                    <form method="post" asp-page-handler="UpdateStatus" class="flex-grow-1">
-                                        <input type="hidden" name="userId" value="@item.User.Id" />
-                                        <input type="hidden" name="status" value="Rejected" />
-                                        <input type="hidden" name="SearchTerm" value="@Model.SearchTerm" />
-                                        <input type="hidden" name="StatusFilter" value="@Model.StatusFilter" />
-                                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill w-100 py-2 fw-semibold">
-                                            <i class="bi bi-x-lg me-1"></i>@Localizer["ActionReject"]
-                                        </button>
-                                    </form>
-                                    <a asp-page="/Admin/EditUser" asp-route-id="@item.User.Id" class="btn btn-sm btn-outline-secondary rounded-pill flex-grow-1 py-2 text-center fw-semibold">
-                                        <i class="bi bi-pencil me-1"></i>@Localizer["ActionEdit"]
+                                    <a asp-page="/Admin/EditUser" asp-route-id="@item.User.Id" class="btn btn-quiet span-3">
+                                        <i class="bi bi-pencil me-1" aria-hidden="true"></i>@Localizer["ActionEdit"]
                                     </a>
-                                    <a asp-page="/Admin/DeleteUser" asp-route-id="@item.User.Id" class="btn btn-sm btn-danger rounded-pill flex-grow-1 py-2 text-center fw-semibold">
-                                        <i class="bi bi-trash me-1"></i>@Localizer["ActionDelete"]
+                                    <a asp-page="/Admin/DeleteUser" asp-route-id="@item.User.Id" class="btn btn-quiet-danger span-3">
+                                        <i class="bi bi-trash me-1" aria-hidden="true"></i>@Localizer["ActionDelete"]
                                     </a>
                                 }
                                 else
                                 {
-                                    <span class="text-muted small fst-italic w-100 text-center py-1">Protected Admin Account</span>
+                                    <span class="protected-note span-6"><i class="bi bi-lock me-1" aria-hidden="true"></i>@T("ProtectedAdminAccount", "Protected Admin Account")</span>
                                 }
                             </div>
-                        </div>
-                    </div>
+                        </article>
+                    }
+                </div>
+
+                if (Model.TotalPages > 1)
+                {
+                    <nav class="dash-pagination" aria-label="@T("PaginationLabel", "Member list pages")">
+                        @if (Model.PageNumber > 1)
+                        {
+                            <a class="btn btn-quiet" href="@Url.Page("/Admin/Dashboard", new { Model.SearchTerm, Model.StatusFilter, PageNumber = Model.PageNumber - 1 })">@T("PreviousPage", "Previous")</a>
+                        }
+                        else
+                        {
+                            <span class="btn btn-quiet disabled">@T("PreviousPage", "Previous")</span>
+                        }
+                        <span class="page-status">@(string.Format(T("PageStatus", "Page {0} of {1}"), Model.PageNumber, Model.TotalPages))</span>
+                        @if (Model.PageNumber < Model.TotalPages)
+                        {
+                            <a class="btn btn-quiet" href="@Url.Page("/Admin/Dashboard", new { Model.SearchTerm, Model.StatusFilter, PageNumber = Model.PageNumber + 1 })">@T("NextPage", "Next")</a>
+                        }
+                        else
+                        {
+                            <span class="btn btn-quiet disabled">@T("NextPage", "Next")</span>
+                        }
+                    </nav>
                 }
-            </div>
-        }
-        else
-        {
-            <div class="text-center py-4 px-3 text-muted">
-                <i class="bi bi-inbox display-6 d-block mb-2"></i>
-                <p class="mb-0 fs-6">@Localizer["NoRecordsFound"]</p>
-            </div>
-        }
-    </div>
+            }
+            else
+            {
+                <div class="empty-state">
+                    <span class="dash-mark" aria-hidden="true"><i class="bi bi-inbox"></i></span>
+                    <p>@Localizer["NoRecordsFound"]</p>
+                </div>
+            }
+        </div>
+    </section>
 </div>

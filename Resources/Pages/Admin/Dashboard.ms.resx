@@ -121,4 +121,76 @@
 <data name="ColumnPhoneNumber" xml:space="preserve">
   <value>Nombor Telefon</value>
 </data>
+<data name="RoleHeader" xml:space="preserve">
+  <value>Peranan / Tahap</value>
+</data>
+<data name="RoleAdmin" xml:space="preserve">
+  <value>Pentadbir</value>
+</data>
+<data name="RoleSuperUser" xml:space="preserve">
+  <value>Pengguna Super</value>
+</data>
+<data name="RoleUser" xml:space="preserve">
+  <value>Pengguna</value>
+</data>
+<data name="NotAvailable" xml:space="preserve">
+  <value>Tiada</value>
+</data>
+<data name="ProtectedAccount" xml:space="preserve">
+  <value>Akaun Dilindungi</value>
+</data>
+<data name="ProtectedAdminAccount" xml:space="preserve">
+  <value>Akaun Pentadbir Dilindungi</value>
+</data>
+<data name="PromoteTitle" xml:space="preserve">
+  <value>Naik taraf kepada Pengguna Super</value>
+</data>
+<data name="DemoteTitle" xml:space="preserve">
+  <value>Turunkan kepada Pengguna</value>
+</data>
+<data name="MakeSuperUserButton" xml:space="preserve">
+  <value>Jadikan Pengguna Super</value>
+</data>
+<data name="DemoteButton" xml:space="preserve">
+  <value>Turunkan kepada Pengguna Biasa</value>
+</data>
+<data name="ConfirmPromote" xml:space="preserve">
+  <value>Naik taraf pengguna ini kepada Pengguna Super?</value>
+</data>
+<data name="ConfirmDemote" xml:space="preserve">
+  <value>Turunkan pengguna ini kepada pengguna biasa?</value>
+</data>
+<data name="ConfirmReject" xml:space="preserve">
+  <value>Tolak pendaftaran ini?</value>
+</data>
+<data name="MsgApproved" xml:space="preserve">
+  <value>Ahli telah diluluskan.</value>
+</data>
+<data name="MsgRejected" xml:space="preserve">
+  <value>Pendaftaran telah ditolak.</value>
+</data>
+<data name="MsgPromoted" xml:space="preserve">
+  <value>Pengguna telah dinaik taraf kepada Pengguna Super.</value>
+</data>
+<data name="MsgDemoted" xml:space="preserve">
+  <value>Pengguna telah ditukar kepada pengguna biasa.</value>
+</data>
+<data name="MsgProtected" xml:space="preserve">
+  <value>Akaun pentadbir tidak boleh diubah di sini.</value>
+</data>
+<data name="MsgFailed" xml:space="preserve">
+  <value>Perubahan tidak dapat disimpan. Muat semula halaman dan cuba lagi.</value>
+</data>
+<data name="PaginationLabel" xml:space="preserve">
+  <value>Halaman senarai ahli</value>
+</data>
+<data name="PreviousPage" xml:space="preserve">
+  <value>Sebelumnya</value>
+</data>
+<data name="NextPage" xml:space="preserve">
+  <value>Seterusnya</value>
+</data>
+<data name="PageStatus" xml:space="preserve">
+  <value>Halaman {0} daripada {1}</value>
+</data>
 </root>

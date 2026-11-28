@@ -1,12 +1,15 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 using MosqueRegistrationApp.Data;
 using MosqueRegistrationApp.Models;
 
@@ -15,22 +18,58 @@ namespace MosqueRegistrationApp.Pages.Admin
     [Authorize(Roles = Roles.Admin)]
     public class DashboardModel : PageModel
     {
+        public const int PageSize = 20;
+
+        private const string AllFilter = "All";
+        private const string PendingStatus = "Pending";
+        private const string ApprovedStatus = "Approved";
+        private const string RejectedStatus = "Rejected";
+
+        // A phone number such as +60 12-345 6789 is safe to export unchanged
+        private static readonly Regex PlainPhoneNumber = new Regex(@"^\+[0-9][0-9 ()\-]*$");
+
         private readonly ApplicationDbContext _context;
         private readonly UserManager<ApplicationUser> _userManager;
+        private readonly ILogger<DashboardModel> _logger;
 
-        public DashboardModel(ApplicationDbContext context, UserManager<ApplicationUser> userManager)
+        public DashboardModel(
+            ApplicationDbContext context,
+            UserManager<ApplicationUser> userManager,
+            ILogger<DashboardModel> logger)
         {
             _context = context;
             _userManager = userManager;
+            _logger = logger;
         }
 
-        public IList<AdminUserRowViewModel> RegisteredUsers { get; set; }
+        public IList<AdminUserRowViewModel> RegisteredUsers { get; set; } = new List<AdminUserRowViewModel>();
 
         [BindProperty(SupportsGet = true)]
         public string SearchTerm { get; set; }
 
         [BindProperty(SupportsGet = true)]
         public string StatusFilter { get; set; }
+
+        // Not named "Page": Razor Pages reserves that route value
+        [BindProperty(SupportsGet = true)]
+        public int PageNumber { get; set; } = 1;
+
+        // Resource key of the message to show after a redirect
+        [TempData]
+        public string MessageKey { get; set; }
+
+        [TempData]
+        public bool MessageIsError { get; set; }
+
+        // Counts follow the search term, so each tab shows what it will list
+        public int AllCount { get; private set; }
+        public int PendingCount { get; private set; }
+        public int ApprovedCount { get; private set; }
+        public int RejectedCount { get; private set; }
+
+        // Records matching both the search term and the status filter
+        public int TotalCount { get; private set; }
+        public int TotalPages { get; private set; }
 
         public class AdminUserRowViewModel
         {
@@ -42,73 +81,117 @@ namespace MosqueRegistrationApp.Pages.Admin
 
         public async Task OnGetAsync()
         {
+            NormalizeFilters();
+            await LoadCountsAsync();
+
+            TotalPages = Math.Max(1, (int)Math.Ceiling(TotalCount / (double)PageSize));
+            PageNumber = Math.Clamp(PageNumber, 1, TotalPages);
+
+            var users = await ApplyOrdering(GetFilteredUsersQuery())
+                .Skip((PageNumber - 1) * PageSize)
+                .Take(PageSize)
+                .AsNoTracking()
+                .ToListAsync();
+
+            // Two role lookups in total, instead of two for every user
+            var superUserIds = await GetUserIdsInRoleAsync(Roles.SuperUser);
+            var adminIds = await GetUserIdsInRoleAsync(Roles.Admin);
             var currentUserId = _userManager.GetUserId(User);
-            var users = await GetFilteredUsersQuery().ToListAsync();
-            RegisteredUsers = new List<AdminUserRowViewModel>();
 
-            foreach (var user in users)
-            {
-                var isSuper = await _userManager.IsInRoleAsync(user, Roles.SuperUser);
-                var isAdmin = await _userManager.IsInRoleAsync(user, Roles.Admin);
-
-                RegisteredUsers.Add(new AdminUserRowViewModel
+            RegisteredUsers = users
+                .Select(user => new AdminUserRowViewModel
                 {
                     User = user,
-                    IsSuperUser = isSuper,
-                    IsAdmin = isAdmin,
-                    IsCurrentAdmin = (user.Id == currentUserId)
-                });
-            }
+                    IsSuperUser = superUserIds.Contains(user.Id),
+                    IsAdmin = adminIds.Contains(user.Id),
+                    IsCurrentAdmin = user.Id == currentUserId
+                })
+                .ToList();
         }
 
         public async Task<IActionResult> OnPostUpdateStatusAsync(string userId, string status)
         {
-            var user = await _context.Users.FindAsync(userId);
-            if (user != null)
+            // Only the two decisions the page offers are accepted
+            if (string.IsNullOrEmpty(userId) || (status != ApprovedStatus && status != RejectedStatus))
             {
+                return BadRequest();
+            }
+
+            var user = await _context.Users.FindAsync(userId);
+            if (user == null) return NotFound();
+
+            if (await IsProtectedAsync(user))
+            {
+                return BackToList("MsgProtected", isError: true);
+            }
+
+            if (user.ApprovalStatus != status)
+            {
+                var previousStatus = user.ApprovalStatus;
                 user.ApprovalStatus = status;
                 await _context.SaveChangesAsync();
+
+                _logger.LogInformation(
+                    "Admin {AdminId} changed status of user {UserId} from {PreviousStatus} to {NewStatus}",
+                    _userManager.GetUserId(User), user.Id, previousStatus, status);
             }
-            return RedirectToPage(new { SearchTerm, StatusFilter });
+
+            return BackToList(status == ApprovedStatus ? "MsgApproved" : "MsgRejected");
         }
 
-        // Handler to toggle Super User status safely
-        public async Task<IActionResult> OnPostToggleSuperUserAsync(string userId)
+        // The form states the wanted result, so a stale page or double submit can't flip the role back
+        public async Task<IActionResult> OnPostToggleSuperUserAsync(string userId, bool? makeSuperUser)
         {
-            var currentUserId = _userManager.GetUserId(User);
-            
-            // Prevent an admin from modifying their own account role
-            if (userId == currentUserId)
-            {
-                return RedirectToPage(new { SearchTerm, StatusFilter });
-            }
+            if (string.IsNullOrEmpty(userId) || makeSuperUser == null) return BadRequest();
 
             var user = await _userManager.FindByIdAsync(userId);
             if (user == null) return NotFound();
 
-            // Prevent modifying other Admins through this toggle
-            if (await _userManager.IsInRoleAsync(user, Roles.Admin))
+            // Admins can't change their own role or another admin's role here
+            if (await IsProtectedAsync(user))
             {
-                return RedirectToPage(new { SearchTerm, StatusFilter });
+                return BackToList("MsgProtected", isError: true);
             }
 
-            bool isSuperUser = await _userManager.IsInRoleAsync(user, Roles.SuperUser);
+            var successKey = makeSuperUser.Value ? "MsgPromoted" : "MsgDemoted";
 
-            if (isSuperUser)
+            if (await _userManager.IsInRoleAsync(user, Roles.SuperUser) == makeSuperUser.Value)
             {
-                await _userManager.RemoveFromRoleAsync(user, Roles.SuperUser);
-            }
-            else
-            {
-                await _userManager.AddToRoleAsync(user, Roles.SuperUser);
+                return BackToList(successKey);
             }
 
-            return RedirectToPage(new { SearchTerm, StatusFilter });
+            var result = makeSuperUser.Value
+                ? await _userManager.AddToRoleAsync(user, Roles.SuperUser)
+                : await _userManager.RemoveFromRoleAsync(user, Roles.SuperUser);
+
+            if (result.Succeeded)
+            {
+                // Expires the user's existing sign-in at the next security stamp check,
+                // so the old role doesn't stay in their cookie
+                result = await _userManager.UpdateSecurityStampAsync(user);
+            }
+
+            if (!result.Succeeded)
+            {
+                _logger.LogWarning(
+                    "Role change for user {UserId} failed: {Errors}",
+                    user.Id, string.Join(", ", result.Errors.Select(e => e.Code)));
+                return BackToList("MsgFailed", isError: true);
+            }
+
+            _logger.LogInformation(
+                "Admin {AdminId} set Super User = {IsSuperUser} for user {UserId}",
+                _userManager.GetUserId(User), makeSuperUser.Value, user.Id);
+
+            return BackToList(successKey);
         }
 
         public async Task<IActionResult> OnPostExportCsvAsync()
         {
-            var users = await GetFilteredUsersQuery().ToListAsync();
+            NormalizeFilters();
+
+            // All matching records, not only the page on screen
+            var users = await ApplyOrdering(GetFilteredUsersQuery()).AsNoTracking().ToListAsync();
 
             var builder = new StringBuilder();
             builder.AppendLine("Full Name,IC Number,Phone Number,Address,Marital Status,Residency Duration (Years),Status,Username");
@@ -126,32 +209,116 @@ namespace MosqueRegistrationApp.Pages.Admin
                 builder.AppendLine($"{fullName},{icNumber},{phoneNumber},{address},{maritalStatus},{user.ResidencyDurationYears},{status},{username}");
             }
 
-            byte[] buffer = Encoding.UTF8.GetBytes(builder.ToString());
-            return File(buffer, "text/csv", $"Mosque_Members_Export_{System.DateTime.Now:yyyyMMdd}.csv");
+            _logger.LogInformation(
+                "Admin {AdminId} exported {RecordCount} member records",
+                _userManager.GetUserId(User), users.Count);
+
+            // The byte order mark lets Excel read the file as UTF-8
+            byte[] buffer = Encoding.UTF8.GetPreamble()
+                .Concat(Encoding.UTF8.GetBytes(builder.ToString()))
+                .ToArray();
+
+            return File(buffer, "text/csv", $"Mosque_Members_Export_{DateTime.Now:yyyyMMdd}.csv");
         }
 
-        private IQueryable<ApplicationUser> GetFilteredUsersQuery()
+        private void NormalizeFilters()
+        {
+            SearchTerm = string.IsNullOrWhiteSpace(SearchTerm) ? null : SearchTerm.Trim();
+
+            if (StatusFilter != PendingStatus && StatusFilter != ApprovedStatus && StatusFilter != RejectedStatus)
+            {
+                StatusFilter = AllFilter;
+            }
+        }
+
+        private async Task LoadCountsAsync()
+        {
+            var counts = await GetSearchQuery()
+                .GroupBy(u => u.ApprovalStatus)
+                .Select(g => new { Status = g.Key, Count = g.Count() })
+                .ToListAsync();
+
+            AllCount = counts.Sum(c => c.Count);
+            ApprovedCount = counts.Where(c => c.Status == ApprovedStatus).Sum(c => c.Count);
+            RejectedCount = counts.Where(c => c.Status == RejectedStatus).Sum(c => c.Count);
+
+            // Anything not decided is shown as pending, so count it that way
+            PendingCount = AllCount - ApprovedCount - RejectedCount;
+
+            TotalCount = StatusFilter switch
+            {
+                PendingStatus => PendingCount,
+                ApprovedStatus => ApprovedCount,
+                RejectedStatus => RejectedCount,
+                _ => AllCount
+            };
+        }
+
+        private IQueryable<ApplicationUser> GetSearchQuery()
         {
             IQueryable<ApplicationUser> query = _context.Users;
 
             if (!string.IsNullOrWhiteSpace(SearchTerm))
             {
-                query = query.Where(u => 
-                    (u.FullName != null && u.FullName.Contains(SearchTerm)) || 
+                query = query.Where(u =>
+                    (u.FullName != null && u.FullName.Contains(SearchTerm)) ||
                     (u.IcNumber != null && u.IcNumber.Contains(SearchTerm)));
-            }
-
-            if (!string.IsNullOrWhiteSpace(StatusFilter) && StatusFilter != "All")
-            {
-                query = query.Where(u => u.ApprovalStatus == StatusFilter);
             }
 
             return query;
         }
 
-        private string EscapeCsvField(string field)
+        private IQueryable<ApplicationUser> GetFilteredUsersQuery()
+        {
+            var query = GetSearchQuery();
+
+            return StatusFilter switch
+            {
+                PendingStatus => query.Where(u => u.ApprovalStatus != ApprovedStatus && u.ApprovalStatus != RejectedStatus),
+                ApprovedStatus => query.Where(u => u.ApprovalStatus == ApprovedStatus),
+                RejectedStatus => query.Where(u => u.ApprovalStatus == RejectedStatus),
+                _ => query
+            };
+        }
+
+        // Pending first, then by name. Id keeps the order stable between pages.
+        private static IQueryable<ApplicationUser> ApplyOrdering(IQueryable<ApplicationUser> query)
+        {
+            return query
+                .OrderBy(u => u.ApprovalStatus == ApprovedStatus || u.ApprovalStatus == RejectedStatus)
+                .ThenBy(u => u.FullName)
+                .ThenBy(u => u.Id);
+        }
+
+        private async Task<HashSet<string>> GetUserIdsInRoleAsync(string role)
+        {
+            var users = await _userManager.GetUsersInRoleAsync(role);
+            return users.Select(u => u.Id).ToHashSet();
+        }
+
+        private async Task<bool> IsProtectedAsync(ApplicationUser user)
+        {
+            return user.Id == _userManager.GetUserId(User)
+                || await _userManager.IsInRoleAsync(user, Roles.Admin);
+        }
+
+        private IActionResult BackToList(string messageKey, bool isError = false)
+        {
+            MessageKey = messageKey;
+            MessageIsError = isError;
+            return RedirectToPage(new { SearchTerm, StatusFilter, PageNumber });
+        }
+
+        private static string EscapeCsvField(string field)
         {
             if (string.IsNullOrEmpty(field)) return "\"\"";
+
+            // Stops spreadsheet apps from running a member's input as a formula
+            if ("=+-@\t\r".IndexOf(field[0]) >= 0 && !PlainPhoneNumber.IsMatch(field))
+            {
+                field = "'" + field;
+            }
+
             if (field.Contains(",") || field.Contains("\"") || field.Contains("\n") || field.Contains("\r"))
             {
                 return $"\"{field.Replace("\"", "\"\"")}\"";

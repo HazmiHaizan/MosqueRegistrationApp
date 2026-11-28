@@ -509,3 +509,601 @@ h1, h2, h3 {
         animation-duration: 0.01ms !important;
     }
 }
+
+/* ==========================================================
+   Admin Dashboard
+   Everything is scoped to .admin-dashboard so other pages
+   are not affected.
+   Cue: a gold edge and a filled Approve button mean the
+   registration is still waiting for a decision.
+   ========================================================== */
+
+.admin-dashboard {
+    --line-soft: #E8EEEA;
+    --surface-tint: #F7FAF8;
+    --pending-tint: #FFFBEF;
+    --danger: #A32121;
+    --danger-soft: #FDECEC;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.admin-dashboard .min-w-0 {
+    min-width: 0;
+}
+
+/* ---------- Header ---------- */
+.admin-dashboard .dash-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.admin-dashboard .dash-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+}
+
+/* Same arch shape as the navbar and home page */
+.admin-dashboard .dash-mark {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 3rem;
+    height: 3.4rem;
+    padding-top: 0.25rem;
+    border-radius: 999px 999px var(--radius-sm) var(--radius-sm);
+    background-color: var(--emerald-dark);
+    color: var(--accent-gold);
+    font-size: 1.35rem;
+}
+
+.admin-dashboard .dash-title {
+    margin-bottom: 0.25rem;
+    font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.15rem);
+    color: var(--emerald-dark);
+}
+
+.admin-dashboard .dash-description {
+    max-width: 65ch;
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+.admin-dashboard .dash-export .btn {
+    min-height: 2.75rem;
+    padding-inline: 1.25rem;
+    white-space: nowrap;
+}
+
+/* ---------- Toolbar ---------- */
+.admin-dashboard .dash-toolbar {
+    padding: 0.75rem;
+}
+
+.admin-dashboard .dash-toolbar .form-control,
+.admin-dashboard .dash-toolbar .form-select,
+.admin-dashboard .dash-toolbar .btn {
+    min-height: 2.75rem;
+    font-size: 1rem; /* 16px stops iOS zooming on focus */
+}
+
+.admin-dashboard .dash-toolbar .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+.admin-dashboard .dash-toolbar .form-control,
+.admin-dashboard .dash-toolbar .form-select {
+    background-color: var(--surface-white);
+}
+
+.admin-dashboard .dash-search .input-group-text {
+    background-color: var(--surface-white);
+    border-right: 0;
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+    color: var(--text-muted);
+}
+
+.admin-dashboard .dash-search .form-control {
+    border-left: 0;
+    padding-left: 0;
+}
+
+.admin-dashboard .dash-search:focus-within {
+    border-radius: var(--radius-sm);
+    box-shadow: 0 0 0 0.25rem rgba(13, 92, 58, 0.2);
+}
+
+.admin-dashboard .dash-search:focus-within .input-group-text,
+.admin-dashboard .dash-search:focus-within .form-control {
+    border-color: var(--primary-emerald);
+    box-shadow: none;
+}
+
+/* ---------- Directory shell ---------- */
+.admin-dashboard .dash-directory {
+    overflow: hidden;
+}
+
+.admin-dashboard .directory-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 2px solid var(--accent-gold);
+}
+
+.admin-dashboard .directory-title {
+    margin: 0;
+    font-size: 1.25rem;
+    color: var(--emerald-dark);
+}
+
+.admin-dashboard .directory-count {
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background-color: var(--emerald-light);
+    color: var(--emerald-dark);
+    font-size: 0.825rem;
+    font-weight: 700;
+}
+
+/* ---------- Shared member text ---------- */
+.admin-dashboard .member-name {
+    display: block;
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--text-dark);
+    overflow-wrap: anywhere;
+}
+
+.admin-dashboard .member-ic {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.825rem;
+    letter-spacing: 0.02em;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.admin-dashboard .member-phone {
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.admin-dashboard a.member-phone:hover,
+.admin-dashboard .proof-link:hover {
+    text-decoration: underline;
+}
+
+.admin-dashboard .proof-link {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    text-underline-offset: 3px;
+}
+
+.admin-dashboard .protected-note {
+    font-size: 0.825rem;
+    color: var(--text-muted);
+}
+
+/* ---------- Badges ---------- */
+.admin-dashboard .status-badge,
+.admin-dashboard .role-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.775rem;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.admin-dashboard .role-badge {
+    padding: 0.25em 0.65em;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-weight: 700;
+}
+
+.admin-dashboard .role-admin {
+    background-color: var(--emerald-dark);
+    color: #FFFFFF;
+}
+
+.admin-dashboard .role-super {
+    background-color: #FBF3D5;
+    border-color: var(--accent-gold);
+    color: #5F4A06;
+}
+
+.admin-dashboard .role-user {
+    border-color: var(--border-color);
+    color: var(--text-muted);
+}
+
+/* ---------- Buttons ---------- */
+.admin-dashboard .btn-approve {
+    --bs-btn-color: #FFFFFF;
+    --bs-btn-bg: var(--primary-emerald);
+    --bs-btn-border-color: var(--primary-emerald);
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-hover-bg: var(--emerald-dark);
+    --bs-btn-hover-border-color: var(--emerald-dark);
+    --bs-btn-active-color: #FFFFFF;
+    --bs-btn-active-bg: var(--emerald-dark);
+    --bs-btn-active-border-color: var(--emerald-dark);
+}
+
+.admin-dashboard .btn-reject,
+.admin-dashboard .btn-quiet-danger {
+    --bs-btn-color: var(--danger);
+    --bs-btn-bg: var(--surface-white);
+    --bs-btn-border-color: #EFC4C4;
+    --bs-btn-hover-color: var(--danger);
+    --bs-btn-hover-bg: var(--danger-soft);
+    --bs-btn-hover-border-color: var(--danger);
+    --bs-btn-active-color: var(--danger);
+    --bs-btn-active-bg: var(--danger-soft);
+    --bs-btn-active-border-color: var(--danger);
+}
+
+.admin-dashboard .btn-quiet {
+    --bs-btn-color: var(--emerald-dark);
+    --bs-btn-bg: var(--surface-white);
+    --bs-btn-border-color: var(--border-color);
+    --bs-btn-hover-color: var(--emerald-dark);
+    --bs-btn-hover-bg: var(--emerald-light);
+    --bs-btn-hover-border-color: var(--primary-emerald);
+    --bs-btn-active-color: var(--emerald-dark);
+    --bs-btn-active-bg: var(--emerald-light);
+    --bs-btn-active-border-color: var(--primary-emerald);
+}
+
+/* Already rejected: Approve steps back but stays clickable */
+.admin-dashboard .member:has(.badge-rejected) .btn-approve {
+    --bs-btn-color: var(--primary-emerald);
+    --bs-btn-bg: var(--surface-white);
+    --bs-btn-border-color: var(--border-color);
+    --bs-btn-hover-color: var(--emerald-dark);
+    --bs-btn-hover-bg: var(--emerald-light);
+    --bs-btn-hover-border-color: var(--primary-emerald);
+    --bs-btn-active-color: var(--emerald-dark);
+    --bs-btn-active-bg: var(--emerald-light);
+    --bs-btn-active-border-color: var(--primary-emerald);
+}
+
+/* ---------- Table (1200px and up) ---------- */
+.admin-dashboard .table-custom {
+    --bs-table-bg: transparent;
+    border-radius: 0;
+}
+
+.admin-dashboard .table-custom th {
+    padding-block: 0.7rem;
+    background-color: var(--surface-tint);
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.8rem;
+    line-height: 1.35;
+    vertical-align: bottom;
+}
+
+.admin-dashboard .table-custom .th-sub {
+    display: block;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.admin-dashboard .table-custom th,
+.admin-dashboard .table-custom td {
+    padding-inline: 0.75rem;
+}
+
+.admin-dashboard .table-custom th:first-child,
+.admin-dashboard .table-custom td:first-child {
+    padding-left: 1.25rem;
+}
+
+.admin-dashboard .table-custom th:last-child,
+.admin-dashboard .table-custom td:last-child {
+    padding-right: 1.25rem;
+}
+
+.admin-dashboard .table-custom td {
+    padding-block: 0.9rem;
+    border-color: var(--line-soft);
+    font-size: 0.9rem;
+}
+
+.admin-dashboard .table-custom tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.admin-dashboard .table-custom tbody tr:hover {
+    background-color: var(--surface-tint);
+}
+
+.admin-dashboard .table-custom tbody tr:has(.badge-pending) {
+    background-color: var(--pending-tint);
+}
+
+.admin-dashboard .table-custom tr:has(.badge-pending) > td:first-child {
+    box-shadow: inset 4px 0 0 var(--accent-gold);
+}
+
+.admin-dashboard .cell-member {
+    width: 22%;
+}
+
+.admin-dashboard .cell-contact {
+    width: 25%;
+}
+
+.admin-dashboard .member-address {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.825rem;
+    line-height: 1.45;
+    color: var(--text-muted);
+}
+
+.admin-dashboard .cell-actions {
+    text-align: right;
+}
+
+.admin-dashboard .row-actions {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.4rem;
+}
+
+.admin-dashboard .row-decision,
+.admin-dashboard .row-tools {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.admin-dashboard .row-decision .btn {
+    width: 100%;
+    min-width: 5.25rem;
+}
+
+.admin-dashboard .row-decision form,
+.admin-dashboard .row-tools > * {
+    flex: 1;
+}
+
+.admin-dashboard .btn-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 100%;
+    min-width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+}
+
+/* ---------- Member cards (below 1200px) ---------- */
+.admin-dashboard .member-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: 0.75rem;
+    padding: 0.75rem;
+    background-color: var(--surface-tint);
+}
+
+.admin-dashboard .member-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    min-width: 0;
+    padding: 1rem;
+    background-color: var(--surface-white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+}
+
+.admin-dashboard .member-card:has(.badge-pending) {
+    border-left: 4px solid var(--accent-gold);
+}
+
+.admin-dashboard .member-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.admin-dashboard .member-card .member-name {
+    font-size: 1rem;
+}
+
+.admin-dashboard .member-badges {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    flex-shrink: 0;
+    gap: 0.35rem;
+}
+
+.admin-dashboard .member-details {
+    font-size: 0.875rem;
+}
+
+.admin-dashboard .member-details p {
+    display: flex;
+    gap: 0.6rem;
+    margin: 0 0 0.35rem;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+}
+
+.admin-dashboard .member-details p:last-child {
+    margin-bottom: 0;
+}
+
+/* Pushes actions to the bottom so cards in a row line up */
+.admin-dashboard .card-actions {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line-soft);
+}
+
+.admin-dashboard .card-actions .span-3 {
+    grid-column: span 3;
+}
+
+.admin-dashboard .card-actions .span-6 {
+    grid-column: span 6;
+    text-align: center;
+}
+
+.admin-dashboard .card-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    font-size: 0.875rem;
+    line-height: 1.25;
+}
+
+/* ---------- Empty state ---------- */
+.admin-dashboard .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 3rem 1.25rem;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.admin-dashboard .empty-state p {
+    margin: 0;
+}
+
+/* ---------- Action message ---------- */
+.admin-dashboard .dash-alert {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid #A7F3D0;
+    border-radius: var(--radius-sm);
+    background-color: #E8FBF1;
+    color: #065F46;
+    font-weight: 600;
+}
+
+.admin-dashboard .dash-alert-error {
+    border-color: #EFC4C4;
+    background-color: var(--danger-soft);
+    color: var(--danger);
+}
+
+/* ---------- Status tabs ---------- */
+.admin-dashboard .status-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.admin-dashboard .status-tab {
+    display: flex;
+    flex-direction: column;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: var(--surface-white);
+    color: var(--text-muted);
+    text-decoration: none;
+}
+
+.admin-dashboard .status-tab:hover {
+    border-color: var(--primary-emerald);
+    color: var(--emerald-dark);
+}
+
+.admin-dashboard .status-tab-count {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--emerald-dark);
+}
+
+.admin-dashboard .status-tab-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.admin-dashboard .status-tab-pending {
+    border-left: 4px solid var(--accent-gold);
+}
+
+.admin-dashboard .status-tab.is-current {
+    border-color: var(--primary-emerald);
+    background-color: var(--emerald-light);
+    box-shadow: inset 0 0 0 1px var(--primary-emerald);
+    color: var(--emerald-dark);
+}
+
+.admin-dashboard .status-tab-pending.is-current {
+    border-left-color: var(--accent-gold);
+}
+
+/* ---------- Pagination ---------- */
+.admin-dashboard .dash-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1.25rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.admin-dashboard .dash-pagination .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    min-width: 6rem;
+}
+
+.admin-dashboard .page-status {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+/* ---------- Wider layouts ---------- */
+@media (min-width: 768px) {
+    .admin-dashboard .dash-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .admin-dashboard .dash-export {
+        flex-shrink: 0;
+    }
+
+    .admin-dashboard .status-tabs {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
