@@ -260,16 +260,10 @@ namespace MosqueRegistrationApp.Pages.Admin
 
             if (!string.IsNullOrWhiteSpace(SearchTerm))
             {
-<<<<<<< HEAD
-                query = query.Where(u =>
-                    (u.FullName != null && u.FullName.Contains(SearchTerm)) ||
-                    (u.IcNumber != null && u.IcNumber.Contains(SearchTerm)));
-=======
                 var term = SearchTerm.Trim().ToLower();
                 query = query.Where(u =>
                     (u.FullName != null && u.FullName.ToLower().Contains(term)) ||
                     (u.IcNumber != null && u.IcNumber.ToLower().Contains(term)));
->>>>>>> deployment/azure-prod
             }
 
             return query;
