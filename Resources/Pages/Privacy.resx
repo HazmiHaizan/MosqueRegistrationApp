@@ -50,5 +50,7 @@
     <value>Semua data disimpan dengan selamat di infrastruktur awan dan pangkalan data tersulit dengan kawalan akses ketat.</value>
   </data>
 
-  <data name="BackButton" xml:space="preserve"><value>Go Back / Kembali</value></data>
+  <data name="BackButton" xml:space="preserve">
+    <value>Go Back / Kembali</value>
+  </data>
 </root>

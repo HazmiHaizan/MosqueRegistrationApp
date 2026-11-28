@@ -13,6 +13,7 @@ using MosqueRegistrationApp.Services;
 using System.Globalization;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.Extensions.Options;
+using MosqueRegistrationApp.PrayerTimes;
 
 namespace MosqueRegistrationApp
 {
@@ -93,6 +94,8 @@ namespace MosqueRegistrationApp
                     new AcceptLanguageHeaderRequestCultureProvider()
                 };
             });
+
+            builder.Services.AddPrayerTimes(builder.Configuration);
 
             builder.Services.AddControllers();
 

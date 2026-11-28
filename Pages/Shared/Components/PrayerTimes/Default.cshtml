@@ -1,0 +1,45 @@
+@model MosqueRegistrationApp.PrayerTimes.PrayerTimesViewModel
+
+<link rel="stylesheet" href="~/css/prayer-times.css" asp-append-version="true" />
+
+@if (!Model.IsAvailable)
+{
+    <section class="prayer prayer-unavailable">
+        <p>@Model.Text.Unavailable</p>
+        <a href="https://www.e-solat.gov.my/" target="_blank" rel="noopener">@Model.Text.OpenSource</a>
+    </section>
+}
+else
+{
+    <section class="prayer" data-prayer-times data-config="@Model.ClientJson" aria-labelledby="prayer-title">
+        <h2 id="prayer-title" class="visually-hidden">@Model.Text.Title</h2>
+
+        <ol class="prayer-list">
+            @foreach (var card in Model.Cards)
+            {
+                <li class="prayer-card @(card.IsNext ? "is-next" : "")" data-prayer="@card.Key">
+                    <i class="bi @card.Icon prayer-icon" aria-hidden="true"></i>
+                    <span class="prayer-name">@card.Name</span>
+                    <span class="prayer-time" data-time>@card.Time</span>
+                    <span class="prayer-tag" data-tag>@card.Tag</span>
+                    <span class="prayer-iqamah">
+                        <span>@Model.Text.Iqamah</span>
+                        <strong data-iqamah>@card.Iqamah</strong>
+                    </span>
+                </li>
+            }
+        </ol>
+
+        <div class="prayer-bar">
+            <div class="prayer-now">
+                <strong class="prayer-clock" data-clock><i class="bi bi-clock" aria-hidden="true"></i> <span>@Model.Clock</span></strong>
+                <span data-hijri>@Model.HijriDate</span>
+                <span data-gregorian>@Model.GregorianDate</span>
+            </div>
+            <span class="prayer-zone">@Model.Text.Zone @Model.Zone, @Model.ZoneName</span>
+            <a class="prayer-source" href="https://www.e-solat.gov.my/" target="_blank" rel="noopener">@Model.Text.Source</a>
+        </div>
+    </section>
+
+    <script src="~/js/prayer-times.js" asp-append-version="true" defer></script>
+}

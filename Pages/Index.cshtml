@@ -8,82 +8,80 @@
 }
 
 <!-- Hero Section -->
-<div class="card card-custom overflow-hidden mb-4 border-0 text-white" style="background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--primary-emerald) 100%); border-bottom: 3px solid var(--accent-gold) !important;">
-    <div class="card-body px-3 py-4 p-sm-4 p-md-5 text-center">
+<section class="hero">
+    <div class="hero-content">
 
-        <div class="mb-3 d-flex justify-content-center">
-            <div class="hero-logo-badge p-2 bg-white rounded-circle shadow-lg d-inline-flex align-items-center justify-content-center" 
-                 style="width: 200px; height: 200px; border: 3px solid var(--accent-gold); transition: transform 0.3s ease;">
-                <img src="~/images/MAES24Logo.png"
-                     alt="Masjid Al-Ehsan Logo" 
-                     class="img-fluid rounded-circle" 
-                     style="max-height: 180px; object-fit: contain;" />
-            </div>
-        </div>
-
-        <!-- Responsive Typography: fs-2 on mobile, display-5 on desktop -->
-        <h1 class="fs-2 fs-md-1 display-md-5 fw-bold mb-2">@Localizer["HeroTitle"]</h1>
-        <p class="lead-mobile fs-6 fs-md-5 text-white-50 mb-4 px-2">@Localizer["HeroSubtitle"]</p>
+        <h1 class="hero-title">@Localizer["HeroTitle"]</h1>
+        <p class="hero-subtitle">@Localizer["HeroSubtitle"]</p>
         
         @if (!User.Identity.IsAuthenticated)
         {
-            <!-- Inline flex layout with wrap for small screens -->
-            <div class="d-flex flex-wrap justify-content-center align-items-center gap-3">
-                <a asp-page="/Account/Register" class="btn btn-gold rounded-pill px-4 py-2 fw-semibold shadow-sm text-nowrap d-inline-flex align-items-center justify-content-center">
-                    <i class="bi bi-person-plus-fill me-2 fs-5"></i>@Localizer["RegisterAccount"]
+            <!-- Stacked on phones, inline from 576px up -->
+            <div class="hero-actions">
+                <a asp-page="/Account/Register" class="btn btn-gold rounded-pill shadow-sm">
+                    <i class="bi bi-person-plus-fill" aria-hidden="true"></i>@Localizer["RegisterAccount"]
                 </a>
-                <a asp-page="/Account/Login" class="btn btn-outline-light rounded-pill px-4 py-2 fw-semibold text-nowrap d-inline-flex align-items-center justify-content-center">
-                    <i class="bi bi-box-arrow-in-right me-2 fs-5"></i>@Localizer["MemberLogin"]
+                <a asp-page="/Account/Login" class="btn btn-outline-light rounded-pill">
+                    <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>@Localizer["MemberLogin"]
                 </a>
             </div>
         }
         else
         {
-            <div class="d-flex justify-content-center">
+            <div class="hero-actions">
                 @if (User.IsInRole("Admin"))
                 {
-                    <a asp-page="/Admin/Dashboard" class="btn btn-gold rounded-pill px-4 py-2 fw-semibold shadow-sm text-nowrap d-inline-flex align-items-center justify-content-center">
-                        <i class="bi bi-speedometer2 me-2 fs-5"></i>@Localizer["GoToDashboard"]
+                    <a asp-page="/Admin/Dashboard" class="btn btn-gold rounded-pill shadow-sm">
+                        <i class="bi bi-speedometer2" aria-hidden="true"></i>@Localizer["GoToDashboard"]
                     </a>
                 }
                 else if (User.IsInRole("SuperUser"))
                 {
-                    <a asp-page="/SuperUser/MemberDirectory" class="btn btn-gold rounded-pill px-4 py-2 fw-semibold shadow-sm text-nowrap d-inline-flex align-items-center justify-content-center">
-                        <i class="bi bi-people me-2 fs-5"></i>@Localizer["GoToDashboard"]
+                    <a asp-page="/SuperUser/MemberDirectory" class="btn btn-gold rounded-pill shadow-sm">
+                        <i class="bi bi-people" aria-hidden="true"></i>@Localizer["GoToDashboard"]
                     </a>
                 }
                 else
                 {
-                    <a asp-page="/User/Dashboard" class="btn btn-gold rounded-pill px-4 py-2 fw-semibold shadow-sm text-nowrap d-inline-flex align-items-center justify-content-center">
-                        <i class="bi bi-speedometer2 me-2 fs-5"></i>@Localizer["GoToDashboard"]
+                    <a asp-page="/User/Dashboard" class="btn btn-gold rounded-pill shadow-sm">
+                        <i class="bi bi-speedometer2" aria-hidden="true"></i>@Localizer["GoToDashboard"]
                     </a>
                 }
             </div>
         }
     </div>
-</div>
+
+    <div class="hero-logo-badge">
+        <img src="~/images/MAES24Logo.png"
+             alt="Masjid Al-Ehsan Logo"
+             class="img-fluid rounded-circle" />
+    </div>
+</section>
+
+<!-- Prayer Times (data from e-Solat JAKIM) -->
+@await Component.InvokeAsync("PrayerTimes")
 
 <!-- Quick Feature Cards -->
-<div class="row g-3 g-md-4 mb-4">
-    <div class="col-12 col-md-4">
-        <div class="card card-custom h-100 p-3 p-sm-4 text-center">
-            <div class="fs-1 text-gold mb-2 mb-sm-3"><i class="bi bi-card-checklist"></i></div>
-            <h5 class="fw-bold fs-6 fs-sm-5" style="color: var(--primary-emerald);">@Localizer["FeatureRegistrationTitle"]</h5>
-            <p class="text-muted small mb-0">@Localizer["FeatureRegistrationDesc"]</p>
+<div class="feature-panel row g-0">
+    <div class="col-12 col-md-4 feature">
+        <span class="feature-icon"><i class="bi bi-card-checklist" aria-hidden="true"></i></span>
+        <div>
+            <h2 class="feature-title">@Localizer["FeatureRegistrationTitle"]</h2>
+            <p class="feature-desc">@Localizer["FeatureRegistrationDesc"]</p>
         </div>
     </div>
-    <div class="col-12 col-md-4">
-        <div class="card card-custom h-100 p-3 p-sm-4 text-center">
-            <div class="fs-1 text-gold mb-2 mb-sm-3"><i class="bi bi-shield-check"></i></div>
-            <h5 class="fw-bold fs-6 fs-sm-5" style="color: var(--primary-emerald);">@Localizer["FeatureVerificationTitle"]</h5>
-            <p class="text-muted small mb-0">@Localizer["FeatureVerificationDesc"]</p>
+    <div class="col-12 col-md-4 feature">
+        <span class="feature-icon"><i class="bi bi-shield-check" aria-hidden="true"></i></span>
+        <div>
+            <h2 class="feature-title">@Localizer["FeatureVerificationTitle"]</h2>
+            <p class="feature-desc">@Localizer["FeatureVerificationDesc"]</p>
         </div>
     </div>
-    <div class="col-12 col-md-4">
-        <div class="card card-custom h-100 p-3 p-sm-4 text-center">
-            <div class="fs-1 text-gold mb-2 mb-sm-3"><i class="bi bi-person-badge"></i></div>
-            <h5 class="fw-bold fs-6 fs-sm-5" style="color: var(--primary-emerald);">@Localizer["FeaturePortalTitle"]</h5>
-            <p class="text-muted small mb-0">@Localizer["FeaturePortalDesc"]</p>
+    <div class="col-12 col-md-4 feature">
+        <span class="feature-icon"><i class="bi bi-person-badge" aria-hidden="true"></i></span>
+        <div>
+            <h2 class="feature-title">@Localizer["FeaturePortalTitle"]</h2>
+            <p class="feature-desc">@Localizer["FeaturePortalDesc"]</p>
         </div>
     </div>
 </div>

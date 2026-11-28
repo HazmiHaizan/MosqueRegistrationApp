@@ -1,0 +1,171 @@
+/* Prayer times panel. Uses the colour, type and shape variables in site.css. */
+
+.prayer {
+    margin-bottom: 1.5rem;
+    padding: 0.75rem;
+    background-color: var(--surface-white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+}
+
+.prayer-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Same mihrab arch as the hero logo frame */
+.prayer-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem 0.5rem 1rem;
+    background-color: var(--bg-offwhite);
+    border: 1px solid var(--border-color);
+    border-radius: 999px 999px var(--radius-md) var(--radius-md);
+    text-align: center;
+}
+
+.prayer-icon {
+    height: 1.75rem;
+    font-size: 1.35rem;
+    line-height: 1.75rem;
+    color: var(--primary-emerald);
+}
+
+.prayer-name {
+    margin-top: 0.35rem;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--emerald-dark);
+}
+
+.prayer-time {
+    font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.15rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--text-dark);
+}
+
+/* Height is reserved so cards do not jump when the highlight moves */
+.prayer-tag {
+    min-height: 1.35rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.prayer-iqamah {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 0 0.4rem;
+    align-self: stretch;
+    margin-top: 0.4rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted);
+}
+
+.prayer-card.is-next {
+    background-color: var(--accent-gold);
+    border-color: var(--accent-gold);
+    box-shadow: inset 0 0 0 3px var(--surface-white), 0 10px 24px rgba(7, 59, 36, 0.18);
+}
+
+.prayer-card.is-next .prayer-icon,
+.prayer-card.is-next .prayer-name,
+.prayer-card.is-next .prayer-time,
+.prayer-card.is-next .prayer-tag,
+.prayer-card.is-next .prayer-iqamah {
+    color: var(--emerald-dark);
+}
+
+.prayer-card.is-next .prayer-iqamah {
+    border-top-color: rgba(7, 59, 36, 0.25);
+}
+
+.prayer-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+    padding: 0.9rem 1rem;
+    border-radius: var(--radius-md);
+    background-color: var(--emerald-dark);
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.prayer-now {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+}
+
+.prayer-clock {
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--gold-soft);
+}
+
+.prayer-source {
+    color: #FFFFFF;
+    text-underline-offset: 3px;
+}
+
+.prayer-source:hover {
+    color: var(--gold-soft);
+}
+
+.prayer-bar :focus-visible {
+    outline-color: var(--gold-soft);
+}
+
+.prayer-unavailable {
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.prayer-unavailable p {
+    margin-bottom: 0.5rem;
+}
+
+@media (min-width: 576px) {
+    .prayer-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 992px) {
+    .prayer {
+        padding: 1rem;
+    }
+
+    .prayer-list {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .prayer-bar {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+    }
+
+    .prayer-now {
+        flex-direction: row;
+        gap: 1.25rem;
+    }
+}
