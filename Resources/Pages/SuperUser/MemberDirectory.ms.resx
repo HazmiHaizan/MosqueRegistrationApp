@@ -16,7 +16,7 @@
     <value>Akaun Pengguna Utama</value>
   </data>
   <data name="SearchPlaceholder" xml:space="preserve">
-    <value>Cari mengikut Nama, No. KP, atau Telefon...</value>
+    <value>Cari mengikut Nama atau No. Kad Pengenalan</value>
   </data>
   <data name="FilterAllStatuses" xml:space="preserve">
     <value>Semua Status</value>
