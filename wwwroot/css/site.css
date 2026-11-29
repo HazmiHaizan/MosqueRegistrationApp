@@ -1107,3 +1107,312 @@ h1, h2, h3 {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 }
+
+/* ==========================================================
+   User Dashboard
+   Append to the END of wwwroot/css/site.css.
+   Uses the :root variables already defined there.
+   Everything is scoped to .user-dashboard so other pages
+   are not affected.
+   ========================================================== */
+
+.user-dashboard {
+    --ud-line: #E8EEEA;
+    --ud-tint: #F7FAF8;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    width: 100%;
+    max-width: 65rem;
+    margin-inline: auto;
+}
+
+.user-dashboard h1,
+.user-dashboard h2,
+.user-dashboard p,
+.user-dashboard dl,
+.user-dashboard dd {
+    margin: 0;
+}
+
+/* ---------- Header ---------- */
+.user-dashboard .ud-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+}
+
+/* Same arch shape as the navbar brand mark */
+.user-dashboard .ud-mark {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 3rem;
+    height: 3.4rem;
+    padding-top: 0.25rem;
+    border-radius: 999px 999px var(--radius-sm) var(--radius-sm);
+    background-color: var(--emerald-dark);
+    color: var(--accent-gold);
+    font-size: 1.35rem;
+}
+
+.user-dashboard .ud-heading {
+    min-width: 0;
+}
+
+.user-dashboard .ud-title {
+    margin-bottom: 0.25rem;
+    font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.15rem);
+    color: var(--emerald-dark);
+}
+
+.user-dashboard .ud-subtitle {
+    max-width: 65ch;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+/* ---------- Status banner ---------- */
+.user-dashboard .ud-status {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--status-border);
+    border-left-width: 5px;
+    border-radius: var(--radius-md);
+    background-color: var(--status-bg);
+    color: var(--status-text);
+}
+
+.user-dashboard .ud-status-pending {
+    --status-bg: #FFF8E1;
+    --status-border: #D99E0B;
+    --status-text: #744200;
+}
+
+.user-dashboard .ud-status-rejected {
+    --status-bg: #FDEEEE;
+    --status-border: #C53030;
+    --status-text: #8F1D1D;
+}
+
+.user-dashboard .ud-status-approved {
+    --status-bg: #E9F8F0;
+    --status-border: #15875A;
+    --status-text: #065F46;
+}
+
+.user-dashboard .ud-status-icon {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background-color: var(--surface-white);
+    font-size: 1.35rem;
+}
+
+.user-dashboard .ud-status-title {
+    margin-bottom: 0.15rem;
+    font-size: 1.15rem;
+    line-height: 1.35;
+    color: inherit;
+}
+
+.user-dashboard .ud-status-text {
+    max-width: 70ch;
+    font-size: 0.925rem;
+    line-height: 1.55;
+}
+
+/* ---------- Layout ---------- */
+.user-dashboard .ud-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+}
+
+.user-dashboard .ud-panel {
+    min-width: 0;
+    overflow: hidden;
+    background-color: var(--surface-white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+}
+
+.user-dashboard .ud-panel-header {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.9rem 1.25rem;
+    border-bottom: 2px solid var(--accent-gold);
+    color: var(--primary-emerald);
+    font-size: 1.15rem;
+}
+
+.user-dashboard .ud-panel-title {
+    font-size: 1.15rem;
+    line-height: 1.35;
+    color: var(--emerald-dark);
+}
+
+/* ---------- Field text ---------- */
+.user-dashboard dt {
+    margin-bottom: 0.2rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text-muted);
+}
+
+.user-dashboard dd {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--text-dark);
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Identity block ---------- */
+.user-dashboard .ud-identity {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 1.25rem;
+    background-color: var(--emerald-light);
+}
+
+/* --text-muted is slightly darkened here for the tinted background */
+.user-dashboard .ud-identity dt {
+    color: #44564C;
+}
+
+.user-dashboard .ud-name {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 1.15rem + 0.9vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--emerald-dark);
+}
+
+.user-dashboard .ud-ic {
+    font-size: 1.1rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+}
+
+/* ---------- Other fields ---------- */
+.user-dashboard .ud-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.25rem 1.25rem;
+}
+
+.user-dashboard .ud-field {
+    padding-block: 0.9rem;
+}
+
+.user-dashboard .ud-field + .ud-field {
+    border-top: 1px solid var(--ud-line);
+}
+
+/* Keeps line breaks typed into the address box */
+.user-dashboard .ud-address {
+    white-space: pre-line;
+}
+
+/* ---------- Proof of residency ---------- */
+.user-dashboard .ud-proof-body {
+    padding: 1rem;
+}
+
+.user-dashboard .ud-proof-link {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 10rem;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background-color: var(--ud-tint);
+    transition: border-color 0.15s ease;
+}
+
+.user-dashboard .ud-proof-link:hover {
+    border-color: var(--primary-emerald);
+}
+
+.user-dashboard .ud-proof-image {
+    display: block;
+    max-width: 100%;
+    max-height: 18rem;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+.user-dashboard .ud-proof-zoom {
+    position: absolute;
+    right: 0.6rem;
+    bottom: 0.6rem;
+    display: inline-grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background-color: var(--emerald-dark);
+    color: #FFFFFF;
+}
+
+.user-dashboard .ud-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 2rem 1rem;
+    border: 1px dashed #A9BCB0;
+    border-radius: var(--radius-sm);
+    background-color: var(--ud-tint);
+    color: var(--text-muted);
+    font-size: 0.925rem;
+    text-align: center;
+}
+
+.user-dashboard .ud-empty i {
+    font-size: 1.75rem;
+}
+
+/* ---------- Wider screens ---------- */
+@media (min-width: 576px) {
+    .user-dashboard .ud-status {
+        padding: 1.25rem 1.5rem;
+    }
+
+    .user-dashboard .ud-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 1.5rem;
+    }
+
+    .user-dashboard .ud-field-wide {
+        grid-column: 1 / -1;
+    }
+
+    /* Phone and marital status share the first row */
+    .user-dashboard .ud-field:nth-child(2) {
+        border-top: 0;
+    }
+}
+
+@media (min-width: 992px) {
+    .user-dashboard {
+        gap: 1.5rem;
+    }
+
+    .user-dashboard .ud-grid {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        gap: 1.5rem;
+    }
+}
