@@ -1416,3 +1416,153 @@ h1, h2, h3 {
         gap: 1.5rem;
     }
 }
+
+/* ==========================================================
+   Dependents pages
+   Append to wwwroot/css/site.css AFTER the User Dashboard
+   block (site.user-dashboard.css), which these pages reuse.
+   ========================================================== */
+
+.dependents .dep-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.dependents .dep-back {
+    font-weight: 600;
+    text-underline-offset: 3px;
+}
+
+.dependents .dep-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.dependents .dep-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.25rem;
+}
+
+.dependents .dep-tag {
+    display: inline-block;
+    margin-bottom: 0.4rem;
+    padding: 0.15rem 0.7rem;
+    border-radius: 999px;
+    background-color: var(--emerald-light);
+    color: var(--emerald-dark);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.dependents .dep-name {
+    font-size: 1.2rem;
+    line-height: 1.35;
+    color: var(--emerald-dark);
+    overflow-wrap: anywhere;
+}
+
+.dependents .dep-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 1rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.dependents .dep-wide {
+    grid-column: 1 / -1;
+}
+
+/* Keeps the buttons at the bottom so cards in a row line up */
+.dependents .dep-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.dependents .dep-card-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+}
+
+.dependents .dep-remove summary {
+    list-style: none;
+}
+
+.dependents .dep-remove summary::-webkit-details-marker {
+    display: none;
+}
+
+.dependents .dep-remove[open] {
+    flex-basis: 100%;
+}
+
+.dependents .dep-confirm {
+    margin-top: 0.75rem;
+    padding: 0.85rem;
+    border: 1px solid #EFC4C4;
+    border-radius: var(--radius-sm);
+    background-color: #FDEEEE;
+    color: #8F1D1D;
+}
+
+.dependents .dep-confirm p {
+    margin-bottom: 0.6rem;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Add / edit form ---------- */
+.dependents-form {
+    max-width: 45rem;
+}
+
+.dependents .dep-form {
+    padding: 1.25rem;
+}
+
+.dependents .dep-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.dependents .dep-form-actions .btn {
+    min-height: 2.75rem;
+    min-width: 8rem;
+}
+
+@media (min-width: 576px) {
+    .dependents .dep-form {
+        padding: 1.75rem;
+    }
+}
+
+/* ---------- Admin view: dependent who also has an account ---------- */
+.dependents .dep-account {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.875rem;
+    font-weight: 600;
+}

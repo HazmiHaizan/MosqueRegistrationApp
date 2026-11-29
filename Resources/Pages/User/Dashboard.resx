@@ -60,4 +60,7 @@
   <data name="NoDocumentUploaded" xml:space="preserve">
     <value>No proof of residency document has been uploaded.</value>
   </data>
+  <data name="ManageFamilyButton" xml:space="preserve">
+    <value>Manage Family</value>
+  </data>
 </root>

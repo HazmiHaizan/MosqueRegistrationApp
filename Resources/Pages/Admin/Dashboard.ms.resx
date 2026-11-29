@@ -14,19 +14,19 @@
   </resheader>
 
   <data name="PageTitle" xml:space="preserve">
-    <value>Papan Pemuka Pentadbir</value>
+    <value>Papan Pemuka Admin</value>
   </data>
   <data name="PortalTitle" xml:space="preserve">
-    <value>Portal Direktori Pentadbir</value>
+    <value>Portal Direktori Admin</value>
   </data>
   <data name="PortalDescription" xml:space="preserve">
-    <value>Semak permohonan penduduk, kemas kini status pengesahan, dan eksport rekod pangkalan data.</value>
+    <value>Semak permohonan penduduk, kemaskini status pengesahan, dan eksport rekod pangkalan data.</value>
   </data>
   <data name="ExportCsvButton" xml:space="preserve">
     <value>Eksport ke CSV</value>
   </data>
   <data name="SearchPlaceholder" xml:space="preserve">
-    <value>Cari mengikut Nama Penuh atau No. KP...</value>
+    <value>Cari mengikut Nama Penuh atau No. Kad Pengenalan...</value>
   </data>
   <data name="FilterAllStatuses" xml:space="preserve">
     <value>Semua Status</value>
@@ -58,8 +58,17 @@
   <data name="ColumnIcNumber" xml:space="preserve">
     <value>No. Kad Pengenalan</value>
   </data>
+  <data name="ColumnPhoneNumber" xml:space="preserve">
+    <value>No. Telefon</value>
+  </data>
   <data name="ColumnAddress" xml:space="preserve">
     <value>Alamat</value>
+  </data>
+  <data name="ColumnRole" xml:space="preserve">
+    <value>Peranan / Tahap</value>
+  </data>
+  <data name="RoleHeader" xml:space="preserve">
+    <value>Peranan / Tahap</value>
   </data>
   <data name="ColumnProofDocument" xml:space="preserve">
     <value>Dokumen Bukti</value>
@@ -73,6 +82,18 @@
   <data name="ViewProofButton" xml:space="preserve">
     <value>Lihat Bukti</value>
   </data>
+  <data name="NotAvailable" xml:space="preserve">
+    <value>Tiada</value>
+  </data>
+  <data name="RoleAdmin" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="RoleSuperUser" xml:space="preserve">
+    <value>Super User</value>
+  </data>
+  <data name="RoleUser" xml:space="preserve">
+    <value>Pengguna</value>
+  </data>
   <data name="StatusApproved" xml:space="preserve">
     <value>Diluluskan</value>
   </data>
@@ -83,114 +104,84 @@
     <value>Dalam Proses</value>
   </data>
   <data name="ActionApprove" xml:space="preserve">
-    <value>Lulus</value>
+    <value>Luluskan</value>
   </data>
   <data name="ActionReject" xml:space="preserve">
     <value>Tolak</value>
   </data>
-  <data name="NoRecordsFound" xml:space="preserve">
-    <value>Tiada rekod ahli ditemui mengikut tapisan semasa anda.</value>
-  </data>
-  <data name="ActionDelete" xml:space="preserve">
-    <value>Padam</value>
+  <data name="ActionDependents" xml:space="preserve">
+    <value>Tanggungan</value>
   </data>
   <data name="ActionEdit" xml:space="preserve">
     <value>Kemaskini</value>
   </data>
-  <data name="ColumnRole" xml:space="preserve">
-  <value>Peranan / Akses</value>
-</data>
-<data name="RoleSuperUser" xml:space="preserve">
-  <value>Pengguna Utama</value>
-</data>
-<data name="RoleUser" xml:space="preserve">
-  <value>Pengguna Biasa</value>
-</data>
-<data name="ActionMakeSuperUser" xml:space="preserve">
-  <value>Jadikan Pengguna Utama</value>
-</data>
-<data name="ActionDemoteUser" xml:space="preserve">
-  <value>Turunkan Akses</value>
-</data>
-<data name="ConfirmPromote" xml:space="preserve">
-  <value>Naik naik taraf pengguna ini kepada Pengguna Utama?</value>
-</data>
-<data name="ConfirmDemote" xml:space="preserve">
-  <value>Turunkan taraf pengguna ini kepada Pengguna Biasa?</value>
-</data>
-<data name="ColumnPhoneNumber" xml:space="preserve">
-  <value>Nombor Telefon</value>
-</data>
-<data name="RoleHeader" xml:space="preserve">
-  <value>Peranan / Tahap</value>
-</data>
-<data name="RoleAdmin" xml:space="preserve">
-  <value>Pentadbir</value>
-</data>
-<data name="RoleSuperUser" xml:space="preserve">
-  <value>Pengguna Super</value>
-</data>
-<data name="RoleUser" xml:space="preserve">
-  <value>Pengguna</value>
-</data>
-<data name="NotAvailable" xml:space="preserve">
-  <value>Tiada</value>
-</data>
-<data name="ProtectedAccount" xml:space="preserve">
-  <value>Akaun Dilindungi</value>
-</data>
-<data name="ProtectedAdminAccount" xml:space="preserve">
-  <value>Akaun Pentadbir Dilindungi</value>
-</data>
-<data name="PromoteTitle" xml:space="preserve">
-  <value>Naik taraf kepada Pengguna Super</value>
-</data>
-<data name="DemoteTitle" xml:space="preserve">
-  <value>Turunkan kepada Pengguna</value>
-</data>
-<data name="MakeSuperUserButton" xml:space="preserve">
-  <value>Jadikan Pengguna Super</value>
-</data>
-<data name="DemoteButton" xml:space="preserve">
-  <value>Turunkan kepada Pengguna Biasa</value>
-</data>
-<data name="ConfirmPromote" xml:space="preserve">
-  <value>Naik taraf pengguna ini kepada Pengguna Super?</value>
-</data>
-<data name="ConfirmDemote" xml:space="preserve">
-  <value>Turunkan pengguna ini kepada pengguna biasa?</value>
-</data>
-<data name="ConfirmReject" xml:space="preserve">
-  <value>Tolak pendaftaran ini?</value>
-</data>
-<data name="MsgApproved" xml:space="preserve">
-  <value>Ahli telah diluluskan.</value>
-</data>
-<data name="MsgRejected" xml:space="preserve">
-  <value>Pendaftaran telah ditolak.</value>
-</data>
-<data name="MsgPromoted" xml:space="preserve">
-  <value>Pengguna telah dinaik taraf kepada Pengguna Super.</value>
-</data>
-<data name="MsgDemoted" xml:space="preserve">
-  <value>Pengguna telah ditukar kepada pengguna biasa.</value>
-</data>
-<data name="MsgProtected" xml:space="preserve">
-  <value>Akaun pentadbir tidak boleh diubah di sini.</value>
-</data>
-<data name="MsgFailed" xml:space="preserve">
-  <value>Perubahan tidak dapat disimpan. Muat semula halaman dan cuba lagi.</value>
-</data>
-<data name="PaginationLabel" xml:space="preserve">
-  <value>Halaman senarai ahli</value>
-</data>
-<data name="PreviousPage" xml:space="preserve">
-  <value>Sebelumnya</value>
-</data>
-<data name="NextPage" xml:space="preserve">
-  <value>Seterusnya</value>
-</data>
-<data name="PageStatus" xml:space="preserve">
-  <value>Halaman {0} daripada {1}</value>
-</data>
+  <data name="ActionDelete" xml:space="preserve">
+    <value>Padam</value>
+  </data>
+  <data name="ActionMakeSuperUser" xml:space="preserve">
+    <value>Jadikan Super User</value>
+  </data>
+  <data name="ActionDemoteUser" xml:space="preserve">
+    <value>Turunkan Pengguna</value>
+  </data>
+  <data name="MakeSuperUserButton" xml:space="preserve">
+    <value>Jadikan Super User</value>
+  </data>
+  <data name="DemoteButton" xml:space="preserve">
+    <value>Turunkan ke Pengguna Biasa</value>
+  </data>
+  <data name="PromoteTitle" xml:space="preserve">
+    <value>Naik Taraf kepada Super User</value>
+  </data>
+  <data name="DemoteTitle" xml:space="preserve">
+    <value>Turunkan kepada Pengguna</value>
+  </data>
+  <data name="ConfirmPromote" xml:space="preserve">
+    <value>Naik taraf pengguna ini kepada Super User?</value>
+  </data>
+  <data name="ConfirmDemote" xml:space="preserve">
+    <value>Turunkan pengguna ini kepada pengguna biasa?</value>
+  </data>
+  <data name="ConfirmReject" xml:space="preserve">
+    <value>Tolak pendaftaran ini?</value>
+  </data>
+  <data name="ProtectedAccount" xml:space="preserve">
+    <value>Akaun Terlindung</value>
+  </data>
+  <data name="ProtectedAdminAccount" xml:space="preserve">
+    <value>Akaun Admin Terlindung</value>
+  </data>
+  <data name="MsgApproved" xml:space="preserve">
+    <value>Ahli telah diluluskan.</value>
+  </data>
+  <data name="MsgRejected" xml:space="preserve">
+    <value>Pendaftaran telah ditolak.</value>
+  </data>
+  <data name="MsgPromoted" xml:space="preserve">
+    <value>Pengguna dinaik taraf kepada Super User.</value>
+  </data>
+  <data name="MsgDemoted" xml:space="preserve">
+    <value>Pengguna ditukar kepada pengguna biasa.</value>
+  </data>
+  <data name="MsgProtected" xml:space="preserve">
+    <value>Akaun Admin tidak boleh diubah di sini.</value>
+  </data>
+  <data name="MsgFailed" xml:space="preserve">
+    <value>Perubahan tidak dapat disimpan. Muat semula halaman dan cuba lagi.</value>
+  </data>
+  <data name="PaginationLabel" xml:space="preserve">
+    <value>Halaman senarai ahli</value>
+  </data>
+  <data name="PreviousPage" xml:space="preserve">
+    <value>Sebelumnya</value>
+  </data>
+  <data name="PageStatus" xml:space="preserve">
+    <value>Halaman {0} daripada {1}</value>
+  </data>
+  <data name="NextPage" xml:space="preserve">
+    <value>Seterusnya</value>
+  </data>
+  <data name="NoRecordsFound" xml:space="preserve">
+    <value>Tiada rekod ahli ditemui yang sepadan dengan penapis semasa anda.</value>
+  </data>
 </root>

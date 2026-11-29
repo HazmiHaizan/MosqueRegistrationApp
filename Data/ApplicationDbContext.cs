@@ -12,6 +12,8 @@ namespace MosqueRegistrationApp.Data
         {
         }
 
+        public DbSet<Dependent> Dependents { get; set; }
+
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);

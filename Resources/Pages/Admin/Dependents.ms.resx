@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="PageTitle" xml:space="preserve">
+    <value>Tanggungan Ahli</value>
+  </data>
+  <data name="Header" xml:space="preserve">
+    <value>Tanggungan Isi Rumah</value>
+  </data>
+  <data name="BackToDashboard" xml:space="preserve">
+    <value>Kembali ke Papan Pemuka</value>
+  </data>
+  <data name="CountFormat" xml:space="preserve">
+    <value>{0} Tanggungan</value>
+  </data>
+  <data name="EmptyText" xml:space="preserve">
+    <value>Tiada tanggungan isi rumah didaftarkan untuk ahli ini.</value>
+  </data>
+  <data name="RelationshipSpouse" xml:space="preserve">
+    <value>Pasangan</value>
+  </data>
+  <data name="RelationshipChild" xml:space="preserve">
+    <value>Anak</value>
+  </data>
+  <data name="RelationshipParent" xml:space="preserve">
+    <value>Ibu / Bapa</value>
+  </data>
+  <data name="RelationshipSibling" xml:space="preserve">
+    <value>Adik-Beradik</value>
+  </data>
+  <data name="RelationshipOther" xml:space="preserve">
+    <value>Lain-lain</value>
+  </data>
+  <data name="IcLabel" xml:space="preserve">
+    <value>No. Kad Pengenalan</value>
+  </data>
+  <data name="DateOfBirthLabel" xml:space="preserve">
+    <value>Tarikh Lahir</value>
+  </data>
+  <data name="AgeLabel" xml:space="preserve">
+    <value>Umur</value>
+  </data>
+  <data name="PhoneLabel" xml:space="preserve">
+    <value>No. Telefon</value>
+  </data>
+  <data name="NotProvided" xml:space="preserve">
+    <value>Tidak dinyatakan</value>
+  </data>
+  <data name="HasAccount" xml:space="preserve">
+    <value>Mempunyai akaun ahli sendiri</value>
+  </data>
+  <data name="StatusApproved" xml:space="preserve">
+    <value>Diluluskan</value>
+  </data>
+  <data name="StatusRejected" xml:space="preserve">
+    <value>Ditolak</value>
+  </data>
+  <data name="StatusPending" xml:space="preserve">
+    <value>Dalam Proses</value>
+  </data>
+</root>

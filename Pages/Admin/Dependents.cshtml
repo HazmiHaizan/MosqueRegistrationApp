@@ -1,0 +1,96 @@
+@page "{id}"
+@model MosqueRegistrationApp.Pages.Admin.DependentsModel
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
+@{
+    ViewData["Title"] = Localizer["PageTitle"];
+}
+
+<div class="user-dashboard dependents">
+    <header class="ud-header">
+        <span class="ud-mark" aria-hidden="true"><i class="bi bi-people"></i></span>
+        <div class="ud-heading">
+            <h1 class="ud-title">@Localizer["Header"]</h1>
+            <p class="ud-subtitle">@Model.Member.FullName &middot; @Model.Member.IcNumber</p>
+        </div>
+    </header>
+
+    <div class="dep-toolbar">
+        <a asp-page="/Admin/Dashboard" class="dep-back">
+            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>@Localizer["BackToDashboard"]
+        </a>
+        <span class="dep-tag mb-0">@string.Format(Localizer["CountFormat"].Value, Model.Household.Count)</span>
+    </div>
+
+    @if (Model.Household.Count == 0)
+    {
+        <div class="ud-empty">
+            <i class="bi bi-people" aria-hidden="true"></i>
+            <p>@Localizer["EmptyText"]</p>
+        </div>
+    }
+    else
+    {
+        <ul class="dep-grid">
+            @foreach (var row in Model.Household)
+            {
+                var person = row.Person;
+
+                <li class="ud-panel dep-card">
+                    <div>
+                        <span class="dep-tag">@Localizer["Relationship" + person.Relationship]</span>
+                        <h2 class="dep-name">@person.FullName</h2>
+                    </div>
+
+                    <dl class="dep-details">
+                        <div class="dep-wide">
+                            <dt>@Localizer["IcLabel"]</dt>
+                            <dd>@person.IcNumber</dd>
+                        </div>
+                        <div>
+                            <dt>@Localizer["DateOfBirthLabel"]</dt>
+                            <dd>@person.DateOfBirth.ToString("d MMM yyyy")</dd>
+                        </div>
+                        <div>
+                            <dt>@Localizer["AgeLabel"]</dt>
+                            <dd>@Model.AgeOf(person.DateOfBirth)</dd>
+                        </div>
+                        <div class="dep-wide">
+                            <dt>@Localizer["PhoneLabel"]</dt>
+                            <dd>
+                                @if (string.IsNullOrEmpty(person.PhoneNumber))
+                                {
+                                    @Localizer["NotProvided"]
+                                }
+                                else
+                                {
+                                    <a href="tel:@person.PhoneNumber">@person.PhoneNumber</a>
+                                }
+                            </dd>
+                        </div>
+                    </dl>
+
+                    @if (row.HasOwnAccount)
+                    {
+                        <div class="dep-account">
+                            <span><i class="bi bi-person-check me-1" aria-hidden="true"></i>@Localizer["HasAccount"]</span>
+                            @if (row.AccountStatus == "Approved")
+                            {
+                                <span class="badge-approved">@Localizer["StatusApproved"]</span>
+                            }
+                            else if (row.AccountStatus == "Rejected")
+                            {
+                                <span class="badge-rejected">@Localizer["StatusRejected"]</span>
+                            }
+                            else
+                            {
+                                <span class="badge-pending">@Localizer["StatusPending"]</span>
+                            }
+                        </div>
+                    }
+                </li>
+            }
+        </ul>
+    }
+</div>

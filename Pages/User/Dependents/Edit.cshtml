@@ -1,0 +1,117 @@
+@page "{id:int?}"
+@model MosqueRegistrationApp.Pages.User.Dependents.EditModel
+@using Microsoft.AspNetCore.Mvc.Localization
+@using MosqueRegistrationApp.Models
+@inject IViewLocalizer Localizer
+
+@{
+    ViewData["Title"] = Model.IsNew ? Localizer["PageTitleAdd"] : Localizer["PageTitleEdit"];
+
+    // The page model stores a resource key as each error message
+    string ErrorKey(string field) =>
+        ViewData.ModelState.TryGetValue(field, out var entry) && entry.Errors.Count > 0
+            ? entry.Errors[0].ErrorMessage
+            : null;
+
+    string Invalid(string field) => ErrorKey(field) == null ? "" : "is-invalid";
+
+    var formError = ErrorKey(string.Empty);
+    var nameError = ErrorKey("Input.FullName");
+    var relationshipError = ErrorKey("Input.Relationship");
+    var icError = ErrorKey("Input.IcNumber");
+    var birthError = ErrorKey("Input.DateOfBirth");
+    var phoneError = ErrorKey("Input.PhoneNumber");
+    var consentError = ErrorKey("Input.ConfirmConsent");
+}
+
+<div class="user-dashboard dependents dependents-form">
+    <header class="ud-header">
+        <span class="ud-mark" aria-hidden="true"><i class="bi bi-person-plus"></i></span>
+        <div class="ud-heading">
+            <h1 class="ud-title">@(Model.IsNew ? Localizer["HeaderAdd"] : Localizer["HeaderEdit"])</h1>
+            <p class="ud-subtitle">@Localizer["Subtitle"]</p>
+        </div>
+    </header>
+
+    @if (formError != null)
+    {
+        <div class="ud-status ud-status-rejected" role="alert">
+            <p class="ud-status-text">@Localizer[formError]</p>
+        </div>
+    }
+
+    <form method="post" class="ud-panel dep-form">
+        <div class="row g-3">
+            <div class="col-12">
+                <label asp-for="Input.FullName" class="form-label">@Localizer["FullNameLabel"]</label>
+                <input asp-for="Input.FullName" class="form-control @Invalid("Input.FullName")" maxlength="150" required autocomplete="off" />
+                @if (nameError != null)
+                {
+                    <div class="invalid-feedback d-block" role="alert">@Localizer[nameError]</div>
+                }
+            </div>
+
+            <div class="col-12 col-md-6">
+                <label asp-for="Input.Relationship" class="form-label">@Localizer["RelationshipLabel"]</label>
+                <select asp-for="Input.Relationship" class="form-select @Invalid("Input.Relationship")" required>
+                    <option value="">@Localizer["SelectRelationship"]</option>
+                    @foreach (var relationship in DependentRelationships.All)
+                    {
+                        <option value="@relationship">@Localizer["Relationship" + relationship]</option>
+                    }
+                </select>
+                @if (relationshipError != null)
+                {
+                    <div class="invalid-feedback d-block" role="alert">@Localizer[relationshipError]</div>
+                }
+            </div>
+
+            <div class="col-12 col-md-6">
+                <label asp-for="Input.DateOfBirth" class="form-label">@Localizer["DateOfBirthLabel"]</label>
+                <input asp-for="Input.DateOfBirth" type="date" class="form-control @Invalid("Input.DateOfBirth")" min="1900-01-01" max="@Model.Today.ToString("yyyy-MM-dd")" required />
+                @if (birthError != null)
+                {
+                    <div class="invalid-feedback d-block" role="alert">@Localizer[birthError]</div>
+                }
+            </div>
+
+            <div class="col-12 col-md-6">
+                <label asp-for="Input.IcNumber" class="form-label">@Localizer["IcLabel"]</label>
+                <input asp-for="Input.IcNumber" class="form-control @Invalid("Input.IcNumber")" inputmode="numeric" maxlength="14" required autocomplete="off" aria-describedby="icHelp" />
+                <div id="icHelp" class="form-text">@Localizer["IcHelp"]</div>
+                @if (icError != null)
+                {
+                    <div class="invalid-feedback d-block" role="alert">@Localizer[icError]</div>
+                }
+            </div>
+
+            <div class="col-12 col-md-6">
+                <label asp-for="Input.PhoneNumber" class="form-label">@Localizer["PhoneLabel"]</label>
+                <input asp-for="Input.PhoneNumber" type="tel" class="form-control @Invalid("Input.PhoneNumber")" maxlength="20" autocomplete="off" />
+                @if (phoneError != null)
+                {
+                    <div class="invalid-feedback d-block" role="alert">@Localizer[phoneError]</div>
+                }
+            </div>
+
+            @if (Model.IsNew)
+            {
+                <div class="col-12">
+                    <div class="form-check">
+                        <input asp-for="Input.ConfirmConsent" type="checkbox" class="form-check-input @Invalid("Input.ConfirmConsent")" />
+                        <label asp-for="Input.ConfirmConsent" class="form-check-label">@Localizer["ConsentText"]</label>
+                    </div>
+                    @if (consentError != null)
+                    {
+                        <div class="invalid-feedback d-block" role="alert">@Localizer[consentError]</div>
+                    }
+                </div>
+            }
+        </div>
+
+        <div class="dep-form-actions">
+            <button type="submit" class="btn btn-emerald">@Localizer["SaveButton"]</button>
+            <a asp-page="./Index" class="btn btn-outline-secondary">@Localizer["CancelButton"]</a>
+        </div>
+    </form>
+</div>

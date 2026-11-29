@@ -239,6 +239,10 @@
                                                         }
                                                     </form>
 
+                                                    <a asp-page="/Admin/Dependents" asp-route-id="@item.User.Id" class="btn btn-sm btn-icon btn-quiet" title="@Localizer["ActionDependents"]" aria-label="@Localizer["ActionDependents"]">
+                                                        <i class="bi bi-people" aria-hidden="true"></i><span class="visually-hidden">@Localizer["ActionDependents"]</span>
+                                                    </a>
+
                                                     <!-- Edit Button -->
                                                     <a asp-page="/Admin/EditUser" asp-route-id="@item.User.Id" class="btn btn-sm btn-icon btn-quiet" title="@Localizer["ActionEdit"]">
                                                         <i class="bi bi-pencil" aria-hidden="true"></i><span class="visually-hidden">@Localizer["ActionEdit"]</span>
@@ -373,6 +377,10 @@
                                             </button>
                                         }
                                     </form>
+
+                                    <a asp-page="/Admin/Dependents" asp-route-id="@item.User.Id" class="btn btn-sm btn-icon btn-quiet">
+                                        <i class="bi bi-people" aria-hidden="true"></i>@Localizer["ActionDependents"]
+                                    </a>
 
                                     <a asp-page="/Admin/EditUser" asp-route-id="@item.User.Id" class="btn btn-quiet span-3">
                                         <i class="bi bi-pencil me-1" aria-hidden="true"></i>@Localizer["ActionEdit"]

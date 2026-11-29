@@ -58,8 +58,17 @@
   <data name="ColumnIcNumber" xml:space="preserve">
     <value>IC Number</value>
   </data>
+  <data name="ColumnPhoneNumber" xml:space="preserve">
+    <value>Phone Number</value>
+  </data>
   <data name="ColumnAddress" xml:space="preserve">
     <value>Address</value>
+  </data>
+  <data name="ColumnRole" xml:space="preserve">
+    <value>Role / Tier</value>
+  </data>
+  <data name="RoleHeader" xml:space="preserve">
+    <value>Role / Tier</value>
   </data>
   <data name="ColumnProofDocument" xml:space="preserve">
     <value>Proof Document</value>
@@ -72,6 +81,18 @@
   </data>
   <data name="ViewProofButton" xml:space="preserve">
     <value>View Proof</value>
+  </data>
+  <data name="NotAvailable" xml:space="preserve">
+    <value>N/A</value>
+  </data>
+  <data name="RoleAdmin" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="RoleSuperUser" xml:space="preserve">
+    <value>Super User</value>
+  </data>
+  <data name="RoleUser" xml:space="preserve">
+    <value>User</value>
   </data>
   <data name="StatusApproved" xml:space="preserve">
     <value>Approved</value>
@@ -88,110 +109,79 @@
   <data name="ActionReject" xml:space="preserve">
     <value>Reject</value>
   </data>
-  <data name="NoRecordsFound" xml:space="preserve">
-    <value>No member records found matching your current filters.</value>
-  </data>
-  <data name="ActionDelete" xml:space="preserve">
-    <value>Delete</value>
+  <data name="ActionDependents" xml:space="preserve">
+    <value>Dependents</value>
   </data>
   <data name="ActionEdit" xml:space="preserve">
     <value>Edit</value>
   </data>
-  <data name="ColumnRole" xml:space="preserve">
-  <value>Role / Tier</value>
-</data>
-<data name="RoleSuperUser" xml:space="preserve">
-  <value>Super User</value>
-</data>
-<data name="RoleUser" xml:space="preserve">
-  <value>Standard User</value>
-</data>
-<data name="ActionMakeSuperUser" xml:space="preserve">
-  <value>Make Super User</value>
-</data>
-<data name="ActionDemoteUser" xml:space="preserve">
-  <value>Demote User</value>
-</data>
-<data name="ConfirmPromote" xml:space="preserve">
-  <value>Upgrade this user to Super User?</value>
-</data>
-<data name="ConfirmDemote" xml:space="preserve">
-  <value>Demote this user to standard user?</value>
-</data>
-<data name="ColumnPhoneNumber" xml:space="preserve">
-  <value>Phone Number</value>
-</data>
-<data name="RoleHeader" xml:space="preserve">
-  <value>Role / Tier</value>
-</data>
-<data name="RoleAdmin" xml:space="preserve">
-  <value>Admin</value>
-</data>
-<data name="RoleSuperUser" xml:space="preserve">
-  <value>Super User</value>
-</data>
-<data name="RoleUser" xml:space="preserve">
-  <value>User</value>
-</data>
-<data name="NotAvailable" xml:space="preserve">
-  <value>N/A</value>
-</data>
-<data name="ProtectedAccount" xml:space="preserve">
-  <value>Protected Account</value>
-</data>
-<data name="ProtectedAdminAccount" xml:space="preserve">
-  <value>Protected Admin Account</value>
-</data>
-<data name="PromoteTitle" xml:space="preserve">
-  <value>Promote to Super User</value>
-</data>
-<data name="DemoteTitle" xml:space="preserve">
-  <value>Demote to User</value>
-</data>
-<data name="MakeSuperUserButton" xml:space="preserve">
-  <value>Make Super User</value>
-</data>
-<data name="DemoteButton" xml:space="preserve">
-  <value>Demote to Standard User</value>
-</data>
-<data name="ConfirmPromote" xml:space="preserve">
-  <value>Upgrade this user to Super User?</value>
-</data>
-<data name="ConfirmDemote" xml:space="preserve">
-  <value>Demote this user to standard user?</value>
-</data>
-<data name="ConfirmReject" xml:space="preserve">
-  <value>Reject this registration?</value>
-</data>
-<data name="MsgApproved" xml:space="preserve">
-  <value>Member approved.</value>
-</data>
-<data name="MsgRejected" xml:space="preserve">
-  <value>Registration rejected.</value>
-</data>
-<data name="MsgPromoted" xml:space="preserve">
-  <value>User upgraded to Super User.</value>
-</data>
-<data name="MsgDemoted" xml:space="preserve">
-  <value>User changed to standard user.</value>
-</data>
-<data name="MsgProtected" xml:space="preserve">
-  <value>Admin accounts can't be changed here.</value>
-</data>
-<data name="MsgFailed" xml:space="preserve">
-  <value>The change couldn't be saved. Refresh the page and try again.</value>
-</data>
-<data name="PaginationLabel" xml:space="preserve">
-  <value>Member list pages</value>
-</data>
-<data name="PreviousPage" xml:space="preserve">
-  <value>Previous</value>
-</data>
-<data name="NextPage" xml:space="preserve">
-  <value>Next</value>
-</data>
-<data name="PageStatus" xml:space="preserve">
-  <value>Page {0} of {1}</value>
-</data>
-
+  <data name="ActionDelete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="ActionMakeSuperUser" xml:space="preserve">
+    <value>Make Super User</value>
+  </data>
+  <data name="ActionDemoteUser" xml:space="preserve">
+    <value>Demote User</value>
+  </data>
+  <data name="MakeSuperUserButton" xml:space="preserve">
+    <value>Make Super User</value>
+  </data>
+  <data name="DemoteButton" xml:space="preserve">
+    <value>Demote to Standard User</value>
+  </data>
+  <data name="PromoteTitle" xml:space="preserve">
+    <value>Promote to Super User</value>
+  </data>
+  <data name="DemoteTitle" xml:space="preserve">
+    <value>Demote to User</value>
+  </data>
+  <data name="ConfirmPromote" xml:space="preserve">
+    <value>Upgrade this user to Super User?</value>
+  </data>
+  <data name="ConfirmDemote" xml:space="preserve">
+    <value>Demote this user to standard user?</value>
+  </data>
+  <data name="ConfirmReject" xml:space="preserve">
+    <value>Reject this registration?</value>
+  </data>
+  <data name="ProtectedAccount" xml:space="preserve">
+    <value>Protected Account</value>
+  </data>
+  <data name="ProtectedAdminAccount" xml:space="preserve">
+    <value>Protected Admin Account</value>
+  </data>
+  <data name="MsgApproved" xml:space="preserve">
+    <value>Member approved.</value>
+  </data>
+  <data name="MsgRejected" xml:space="preserve">
+    <value>Registration rejected.</value>
+  </data>
+  <data name="MsgPromoted" xml:space="preserve">
+    <value>User upgraded to Super User.</value>
+  </data>
+  <data name="MsgDemoted" xml:space="preserve">
+    <value>User changed to standard user.</value>
+  </data>
+  <data name="MsgProtected" xml:space="preserve">
+    <value>Admin accounts can't be changed here.</value>
+  </data>
+  <data name="MsgFailed" xml:space="preserve">
+    <value>The change couldn't be saved. Refresh the page and try again.</value>
+  </data>
+  <data name="PaginationLabel" xml:space="preserve">
+    <value>Member list pages</value>
+  </data>
+  <data name="PreviousPage" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="PageStatus" xml:space="preserve">
+    <value>Page {0} of {1}</value>
+  </data>
+  <data name="NextPage" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="NoRecordsFound" xml:space="preserve">
+    <value>No member records found matching your current filters.</value>
+  </data>
 </root>
