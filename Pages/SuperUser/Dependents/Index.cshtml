@@ -1,0 +1,97 @@
+@page
+@model MosqueRegistrationApp.Pages.SuperUser.Dependents.IndexModel
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
+@{
+    ViewData["Title"] = Localizer["PageTitle"];
+}
+
+<div class="user-dashboard dependents">
+    <header class="ud-header">
+        <span class="ud-mark" aria-hidden="true"><i class="bi bi-people"></i></span>
+        <div class="ud-heading">
+            <h1 class="ud-title">@Localizer["Header"]</h1>
+            <p class="ud-subtitle">@Localizer["Subtitle"]</p>
+        </div>
+    </header>
+
+    <div class="dep-toolbar">
+        <a asp-page="/SuperUser/MemberDirectory" class="dep-back">
+            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>@Localizer["BackToDashboard"]
+        </a>
+        <a asp-page="/SuperUser/Dependents/Edit" class="btn btn-emerald">
+            <i class="bi bi-person-plus me-2" aria-hidden="true"></i>@Localizer["AddButton"]
+        </a>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.DependentMessage))
+    {
+        <div class="ud-status ud-status-approved" role="status">
+            <i class="bi bi-check-circle" aria-hidden="true"></i>
+            <p class="ud-status-text">@Localizer[Model.DependentMessage]</p>
+        </div>
+    }
+
+    @if (Model.Household.Count == 0)
+    {
+        <div class="ud-empty">
+            <i class="bi bi-people" aria-hidden="true"></i>
+            <h2 class="ud-panel-title">@Localizer["EmptyTitle"]</h2>
+            <p>@Localizer["EmptyText"]</p>
+        </div>
+    }
+    else
+    {
+        <ul class="dep-grid">
+            @foreach (var person in Model.Household)
+            {
+                <li class="ud-panel dep-card">
+                    <div>
+                        <span class="dep-tag">@Localizer["Relationship" + person.Relationship]</span>
+                        <h2 class="dep-name">@person.FullName</h2>
+                    </div>
+
+                    <dl class="dep-details">
+                        <div class="dep-wide">
+                            <dt>@Localizer["IcLabel"]</dt>
+                            <dd>@Model.MaskIc(person.IcNumber)</dd>
+                        </div>
+                        <div>
+                            <dt>@Localizer["DateOfBirthLabel"]</dt>
+                            <dd>@person.DateOfBirth.ToString("d MMM yyyy")</dd>
+                        </div>
+                        <div>
+                            <dt>@Localizer["AgeLabel"]</dt>
+                            <dd>@Model.AgeOf(person.DateOfBirth)</dd>
+                        </div>
+                        @if (!string.IsNullOrEmpty(person.PhoneNumber))
+                        {
+                            <div class="dep-wide">
+                                <dt>@Localizer["PhoneLabel"]</dt>
+                                <dd>@person.PhoneNumber</dd>
+                            </div>
+                        }
+                    </dl>
+
+                    <div class="dep-card-actions">
+                        <a asp-page="./Edit" asp-route-id="@person.Id" class="btn btn-sm btn-outline-success">
+                            <i class="bi bi-pencil me-1" aria-hidden="true"></i>@Localizer["EditButton"]
+                        </a>
+
+                        <!-- Two-step removal that works without JavaScript -->
+                        <details class="dep-remove">
+                            <summary class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-trash me-1" aria-hidden="true"></i>@Localizer["RemoveButton"]
+                            </summary>
+                            <form method="post" asp-page-handler="Delete" asp-route-id="@person.Id" class="dep-confirm">
+                                <p>@string.Format(Localizer["ConfirmRemove"].Value, person.FullName)</p>
+                                <button type="submit" class="btn btn-sm btn-danger">@Localizer["ConfirmRemoveButton"]</button>
+                            </form>
+                        </details>
+                    </div>
+                </li>
+            }
+        </ul>
+    }
+</div>

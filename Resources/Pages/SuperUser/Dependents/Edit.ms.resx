@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="PageTitleAdd" xml:space="preserve">
+    <value>Tambah Tanggungan</value>
+  </data>
+  <data name="PageTitleEdit" xml:space="preserve">
+    <value>Kemaskini Tanggungan</value>
+  </data>
+  <data name="HeaderAdd" xml:space="preserve">
+    <value>Tambah Tanggungan Isi Rumah</value>
+  </data>
+  <data name="HeaderEdit" xml:space="preserve">
+    <value>Kemaskini Tanggungan Isi Rumah</value>
+  </data>
+  <data name="Subtitle" xml:space="preserve">
+    <value>Urus maklumat tanggungan keluarga dan isi rumah yang dikaitkan dengan keahlian anda.</value>
+  </data>
+  <data name="FullNameLabel" xml:space="preserve">
+    <value>Nama Penuh</value>
+  </data>
+  <data name="RelationshipLabel" xml:space="preserve">
+    <value>Hubungan</value>
+  </data>
+  <data name="SelectRelationship" xml:space="preserve">
+    <value>-- Pilih Hubungan --</value>
+  </data>
+  <data name="RelationshipSpouse" xml:space="preserve">
+    <value>Pasangan</value>
+  </data>
+  <data name="RelationshipChild" xml:space="preserve">
+    <value>Anak</value>
+  </data>
+  <data name="RelationshipParent" xml:space="preserve">
+    <value>Ibu / Bapa</value>
+  </data>
+  <data name="RelationshipSibling" xml:space="preserve">
+    <value>Adik-Beradik</value>
+  </data>
+  <data name="RelationshipFatherInLaw" xml:space="preserve">
+    <value>Ayah Menantu</value>
+  </data>
+  <data name="RelationshipMotherInLaw" xml:space="preserve">
+    <value>Ibu Menantu</value>
+  </data>
+  <data name="RelationshipGrandchild" xml:space="preserve">
+    <value>Cucu</value>
+  </data>
+  <data name="RelationshipFather" xml:space="preserve">
+    <value>Ayah</value>
+  </data>
+  <data name="RelationshipMother" xml:space="preserve">
+    <value>Ibu</value>
+  </data>
+  <data name="RelationshipOther" xml:space="preserve">
+    <value>Lain-lain</value>
+  </data>
+  <data name="DateOfBirthLabel" xml:space="preserve">
+    <value>Tarikh Lahir</value>
+  </data>
+  <data name="IcLabel" xml:space="preserve">
+    <value>No. Kad Pengenalan (MyKad / MyKid)</value>
+  </data>
+  <data name="IcHelp" xml:space="preserve">
+    <value>Masukkan 12 digit tanpa sengkang (cth. 150812101234).</value>
+  </data>
+  <data name="PhoneLabel" xml:space="preserve">
+    <value>No. Telefon (Pilihan)</value>
+  </data>
+  <data name="ConsentText" xml:space="preserve">
+    <value>Saya mengesahkan bahawa saya mempunyai persetujuan di bawah PDPA untuk mendaftarkan maklumat peribadi tanggungan ini kepada pihak masjid.</value>
+  </data>
+  <data name="SaveButton" xml:space="preserve">
+    <value>Simpan Tanggungan</value>
+  </data>
+  <data name="CancelButton" xml:space="preserve">
+    <value>Batal</value>
+  </data>
+</root>

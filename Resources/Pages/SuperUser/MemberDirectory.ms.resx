@@ -84,4 +84,7 @@
   <data name="NoRecordsFound" xml:space="preserve">
     <value>Tiada rekod dijumpai mengikut kriteria carian anda.</value>
   </data>
+  <data name="ManageFamilyButton" xml:space="preserve">
+    <value>Urus Keluarga</value>
+  </data>
 </root>

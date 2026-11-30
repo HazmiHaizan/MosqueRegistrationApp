@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="PageTitleAdd" xml:space="preserve">
+    <value>Add Dependent</value>
+  </data>
+  <data name="PageTitleEdit" xml:space="preserve">
+    <value>Edit Dependent</value>
+  </data>
+  <data name="HeaderAdd" xml:space="preserve">
+    <value>Add Household Dependent</value>
+  </data>
+  <data name="HeaderEdit" xml:space="preserve">
+    <value>Edit Household Dependent</value>
+  </data>
+  <data name="Subtitle" xml:space="preserve">
+    <value>Manage family and household dependent details linked to your membership.</value>
+  </data>
+  <data name="FullNameLabel" xml:space="preserve">
+    <value>Full Name</value>
+  </data>
+  <data name="RelationshipLabel" xml:space="preserve">
+    <value>Relationship</value>
+  </data>
+  <data name="SelectRelationship" xml:space="preserve">
+    <value>-- Select Relationship --</value>
+  </data>
+  <data name="RelationshipSpouse" xml:space="preserve">
+    <value>Spouse</value>
+  </data>
+  <data name="RelationshipChild" xml:space="preserve">
+    <value>Child</value>
+  </data>
+  <data name="RelationshipParent" xml:space="preserve">
+    <value>Parent</value>
+  </data>
+  <data name="RelationshipSibling" xml:space="preserve">
+    <value>Sibling</value>
+  </data>
+  <data name="RelationshipFather" xml:space="preserve">
+    <value>Father</value>
+  </data>
+  <data name="RelationshipMother" xml:space="preserve">
+    <value>Mother</value>
+  </data>
+  <data name="RelationshipFatherInLaw" xml:space="preserve">
+    <value>Father-in-Law</value>
+  </data>
+  <data name="RelationshipMotherInLaw" xml:space="preserve">
+    <value>Mother-in-Law</value>
+  </data>
+  <data name="RelationshipGrandchild" xml:space="preserve">
+    <value>Grandchild</value>
+  </data>
+  <data name="RelationshipOther" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="DateOfBirthLabel" xml:space="preserve">
+    <value>Date of Birth</value>
+  </data>
+  <data name="IcLabel" xml:space="preserve">
+    <value>IC Number (MyKad / MyKid)</value>
+  </data>
+  <data name="IcHelp" xml:space="preserve">
+    <value>Enter 12 digits without dashes (e.g. 150812101234).</value>
+  </data>
+  <data name="PhoneLabel" xml:space="preserve">
+    <value>Phone Number (Optional)</value>
+  </data>
+  <data name="ConsentText" xml:space="preserve">
+    <value>I confirm that I have consent under PDPA to register this dependent's personal details with the mosque.</value>
+  </data>
+  <data name="SaveButton" xml:space="preserve">
+    <value>Save Dependent</value>
+  </data>
+  <data name="CancelButton" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+</root>

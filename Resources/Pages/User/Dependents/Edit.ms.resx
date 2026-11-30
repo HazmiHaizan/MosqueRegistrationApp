@@ -48,6 +48,21 @@
   <data name="RelationshipSibling" xml:space="preserve">
     <value>Adik-Beradik</value>
   </data>
+  <data name="RelationshipFatherInLaw" xml:space="preserve">
+    <value>Ayah Menantu</value>
+  </data>
+  <data name="RelationshipMotherInLaw" xml:space="preserve">
+    <value>Ibu Menantu</value>
+  </data>
+  <data name="RelationshipGrandchild" xml:space="preserve">
+    <value>Anak Lelaki</value>
+  </data>
+  <data name="RelationshipFather" xml:space="preserve">
+    <value>Ayah</value>
+  </data>
+  <data name="RelationshipMother" xml:space="preserve">
+    <value>Ibu</value>
+  </data>
   <data name="RelationshipOther" xml:space="preserve">
     <value>Lain-lain</value>
   </data>

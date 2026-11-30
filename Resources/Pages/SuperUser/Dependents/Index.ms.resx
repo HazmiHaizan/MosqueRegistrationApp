@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="PageTitle" xml:space="preserve">
+    <value>Tanggungan Isi Rumah</value>
+  </data>
+  <data name="Header" xml:space="preserve">
+    <value>Tanggungan Isi Rumah</value>
+  </data>
+  <data name="Subtitle" xml:space="preserve">
+    <value>Lihat dan urus tanggungan yang didaftarkan di bawah profil isi rumah anda.</value>
+  </data>
+  <data name="BackToDashboard" xml:space="preserve">
+    <value>Kembali ke Papan Pemuka</value>
+  </data>
+  <data name="AddButton" xml:space="preserve">
+    <value>Tambah Tanggungan</value>
+  </data>
+  <data name="EmptyTitle" xml:space="preserve">
+    <value>Tiada Tanggungan Didaftarkan</value>
+  </data>
+  <data name="EmptyText" xml:space="preserve">
+    <value>Tambah pasangan, anak, atau ibu bapa anda untuk memastikan rekod isi rumah sentiasa dikemaskini.</value>
+  </data>
+  <data name="RelationshipSpouse" xml:space="preserve">
+    <value>Pasangan</value>
+  </data>
+  <data name="RelationshipChild" xml:space="preserve">
+    <value>Anak</value>
+  </data>
+  <data name="RelationshipParent" xml:space="preserve">
+    <value>Ibu / Bapa</value>
+  </data>
+  <data name="RelationshipSibling" xml:space="preserve">
+    <value>Adik-Beradik</value>
+  </data>
+  <data name="RelationshipFatherInLaw" xml:space="preserve">
+    <value>Ayah Menantu</value>
+  </data>
+  <data name="RelationshipMotherInLaw" xml:space="preserve">
+    <value>Ibu Menantu</value>
+  </data>
+  <data name="RelationshipGrandchild" xml:space="preserve">
+    <value>Cucu</value>
+  </data>
+  <data name="RelationshipFather" xml:space="preserve">
+    <value>Ayah</value>
+  </data>
+  <data name="RelationshipMother" xml:space="preserve">
+    <value>Ibu</value>
+  </data>
+  <data name="RelationshipOther" xml:space="preserve">
+    <value>Lain-lain</value>
+  </data>
+  <data name="IcLabel" xml:space="preserve">
+    <value>No. Kad Pengenalan</value>
+  </data>
+  <data name="DateOfBirthLabel" xml:space="preserve">
+    <value>Tarikh Lahir</value>
+  </data>
+  <data name="AgeLabel" xml:space="preserve">
+    <value>Umur</value>
+  </data>
+  <data name="PhoneLabel" xml:space="preserve">
+    <value>No. Telefon</value>
+  </data>
+  <data name="EditButton" xml:space="preserve">
+    <value>Kemaskini</value>
+  </data>
+  <data name="RemoveButton" xml:space="preserve">
+    <value>Buang</value>
+  </data>
+  <data name="ConfirmRemove" xml:space="preserve">
+    <value>Buang {0} daripada senarai tanggungan isi rumah anda?</value>
+  </data>
+  <data name="ConfirmRemoveButton" xml:space="preserve">
+    <value>Sahkan Buang</value>
+  </data>
+  <data name="MessageRemoved" xml:space="preserve">
+    <value>Tanggungan Berjaya Dibuang</value>
+  </data>
+  <data name="MessageAdded" xml:space="preserve">
+    <value>Tanggungan Berjaya Ditambah</value>
+  </data>
+</root>

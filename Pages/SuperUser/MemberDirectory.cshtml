@@ -3,206 +3,279 @@
 @using Microsoft.AspNetCore.Mvc.Localization
 @inject IViewLocalizer Localizer
 
-@{ 
-    ViewData["Title"] = Localizer["PageTitle"]; 
+@{
+    ViewData["Title"] = Localizer["PageTitle"];
+
+    // Shows the English text until the key is added to the .resx files
+    string T(string key, string fallback)
+    {
+        var text = Localizer.GetString(key);
+        return text.ResourceNotFound ? fallback : text.Value;
+    }
+
+    // /Admin/Dependents only admits admins, so Super Users aren't offered the link
+    var canViewDependents = User.IsInRole("Admin");
 }
 
-<!-- Header -->
-<div class="row align-items-center mb-3 mb-md-4 g-2">
-    <div class="col-12">
-        <h2 class="fw-bold mb-1 fs-4 fs-md-2" style="color: var(--primary-emerald);">
-            <i class="bi bi-people-fill text-gold me-2"></i>@Localizer["PortalTitle"]
-        </h2>
-        <p class="text-muted mb-0 small fs-6">@Localizer["PortalDescription"]</p>
-    </div>
-</div>
+<div class="member-directory">
 
-<!-- Super User's Personal Profile Summary Card -->
-@if (Model.CurrentUserProfile != null)
-{
-    <div class="card card-custom border-0 shadow-sm mb-4 bg-light">
-        <div class="card-header bg-white border-bottom py-2.5 px-3 d-flex justify-content-between align-items-center">
-            <span class="fw-bold text-dark fs-6">
-                <i class="bi bi-person-badge text-gold me-2"></i> @Localizer["ProfileCardHeader"]
-            </span>
-            <span class="badge bg-info text-dark">@Localizer["SuperUserAccountBadge"]</span>
+    <!-- Header -->
+    <header class="md-header">
+        <span class="md-mark" aria-hidden="true"><i class="bi bi-people-fill"></i></span>
+        <div class="md-min">
+            <h1 class="md-title">@Localizer["PortalTitle"]</h1>
+            <p class="md-description">@Localizer["PortalDescription"]</p>
         </div>
-        <div class="card-body p-3 p-sm-4">
-            <div class="row g-3">
-                <div class="col-12 col-md-4">
-                    <small class="text-muted d-block">@Localizer["ColumnFullName"]</small>
-                    <span class="fw-semibold text-dark">@Model.CurrentUserProfile.FullName</span>
-                </div>
-                <div class="col-12 col-md-4">
-                    <small class="text-muted d-block">@Localizer["ColumnIcNumber"]</small>
-                    <code>@Model.CurrentUserProfile.IcNumber</code>
-                </div>
-                <div class="col-12 col-md-4">
-                    <small class="text-muted d-block">@Localizer["ColumnPhoneNumber"]</small>
-                    <span>@(string.IsNullOrEmpty(Model.CurrentUserProfile.PhoneNumber) ? "N/A" : Model.CurrentUserProfile.PhoneNumber)</span>
-                </div>
-                <div class="col-12 col-md-4">
-                    <small class="text-muted d-block">@Localizer["ColumnAddress"]</small>
-                    <span>@Model.CurrentUserProfile.CurrentAddress</span>
-                </div>
-                <div class="col-12 col-md-4">
-                    <small class="text-muted d-block">@Localizer["ColumnMaritalStatus"]</small>
-                    <span>@Model.CurrentUserProfile.MaritalStatus</span>
-                </div>
-                <div class="col-12 col-md-4">
-                    <small class="text-muted d-block">@Localizer["ColumnResidencyDuration"]</small>
-                    <span>@Model.CurrentUserProfile.ResidencyDurationYears @Localizer["YearsLabel"]</span>
+    </header>
+
+    <!-- Super User's Personal Profile Summary Card -->
+    @if (Model.CurrentUserProfile != null)
+    {
+        <section class="card card-custom md-panel" aria-labelledby="md-profile-title">
+            <div class="md-panel-header">
+                <h2 class="md-panel-title" id="md-profile-title">
+                    <i class="bi bi-person-badge" aria-hidden="true"></i>
+                    @Localizer["ProfileCardHeader"]
+                </h2>
+                <span class="md-role">@Localizer["SuperUserAccountBadge"]</span>
+            </div>
+
+            <!-- Identity and family actions -->
+            <div class="md-identity">
+                <dl class="md-who">
+                    <div>
+                        <dt class="visually-hidden">@Localizer["ColumnFullName"]</dt>
+                        <dd class="md-profile-name">@Model.CurrentUserProfile.FullName</dd>
+                    </div>
+                    <div class="md-who-ic">
+                        <dt>@Localizer["ColumnIcNumber"]</dt>
+                        <dd><code class="md-ic">@Model.CurrentUserProfile.IcNumber</code></dd>
+                    </div>
+                </dl>
+
+                <div class="md-family">
+                    <a asp-page="/SuperUser/Dependents/Index" class="btn btn-emerald">
+                        <i class="bi bi-people" aria-hidden="true"></i>@Localizer["ManageFamilyButton"]
+                    </a>
                 </div>
             </div>
-        </div>
-    </div>
-}
 
-<!-- Search & Filter Card -->
-<div class="card card-custom p-3 mb-3 mb-md-4 shadow-sm border-0">
-    <form method="get" class="row g-2 g-md-3">
-        <div class="col-12 col-md-6">
-            <div class="input-group input-group-lg-mobile">
-                <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
-                <input type="text" 
-                       asp-for="SearchTerm" 
-                       class="form-control border-start-0 fs-6" 
-                       placeholder="@Localizer["SearchPlaceholder"]" />
-            </div>
+            <dl class="md-facts">
+                <div>
+                    <dt>@Localizer["ColumnPhoneNumber"]</dt>
+                    <dd>@(string.IsNullOrEmpty(Model.CurrentUserProfile.PhoneNumber) ? "N/A" : Model.CurrentUserProfile.PhoneNumber)</dd>
+                </div>
+                <div>
+                    <dt>@Localizer["ColumnMaritalStatus"]</dt>
+                    <dd>@Model.CurrentUserProfile.MaritalStatus</dd>
+                </div>
+                <div>
+                    <dt>@Localizer["ColumnResidencyDuration"]</dt>
+                    <dd>@Model.CurrentUserProfile.ResidencyDurationYears @Localizer["YearsLabel"]</dd>
+                </div>
+                <div class="md-fact-address">
+                    <dt>@Localizer["ColumnAddress"]</dt>
+                    <dd>@Model.CurrentUserProfile.CurrentAddress</dd>
+                </div>
+            </dl>
+        </section>
+    }
+
+    <!-- Member Directory Container -->
+    <section class="card card-custom md-panel" aria-labelledby="md-list-title">
+        <div class="md-panel-header">
+            <h2 class="md-panel-title" id="md-list-title">
+                <i class="bi bi-people" aria-hidden="true"></i>
+                @Localizer["TableHeaderTitle"]
+            </h2>
+            <span class="md-count">@Localizer["TotalLabel"]: @Model.TotalCount</span>
         </div>
-        <div class="col-12 col-md-3">
-            <select asp-for="StatusFilter" class="form-select fs-6">
+
+        <!-- Search & Filter -->
+        <form method="get" class="md-filters">
+            <div class="input-group md-search">
+                <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
+                <input type="text"
+                       asp-for="SearchTerm"
+                       class="form-control"
+                       placeholder="@Localizer["SearchPlaceholder"]"
+                       aria-label="@Localizer["SearchPlaceholder"]"
+                       aria-describedby="md-search-help" />
+            </div>
+            <select asp-for="StatusFilter" class="form-select" aria-label="@Localizer["ColumnStatus"]">
                 <option value="All">@Localizer["FilterAllStatuses"]</option>
                 <option value="Pending">@Localizer["FilterPending"]</option>
                 <option value="Approved">@Localizer["FilterApproved"]</option>
                 <option value="Rejected">@Localizer["FilterRejected"]</option>
             </select>
-        </div>
-        <div class="col-12 col-md-3 d-flex gap-2">
-            <button type="submit" class="btn btn-emerald flex-grow-1 py-2 fs-6">@Localizer["FilterButton"]</button>
-            <a asp-page="/SuperUser/MemberDirectory" class="btn btn-outline-secondary flex-grow-1 flex-md-grow-0 py-2 fs-6">@Localizer["ResetButton"]</a>
-        </div>
-    </form>
-</div>
+            <div class="md-filter-actions">
+                <button type="submit" class="btn btn-emerald">@Localizer["FilterButton"]</button>
+                <a asp-page="/SuperUser/MemberDirectory" class="btn md-btn-quiet">@Localizer["ResetButton"]</a>
+            </div>
+            <p id="md-search-help" class="md-search-help">@T("SearchHelp", "For IC numbers, enter all 12 digits or the last 4.")</p>
+        </form>
 
-<!-- Member Directory Container -->
-<div class="card card-custom overflow-hidden shadow-sm border-0 mb-4">
-    <div class="card-header card-header-emerald d-flex justify-content-between align-items-center py-3 px-3">
-        <h5 class="mb-0 fw-semibold fs-6 fs-md-5"><i class="bi bi-people me-2"></i>@Localizer["TableHeaderTitle"]</h5>
-        <span class="badge bg-white text-dark fw-bold px-2 py-1 fs-7">@Localizer["TotalLabel"]: @(Model.RegisteredUsers?.Count ?? 0)</span>
-    </div>
-    
-    <div class="card-body p-0">
         @if (Model.RegisteredUsers != null && Model.RegisteredUsers.Count > 0)
         {
-            <!-- 1. DESKTOP VIEW: Data Table -->
-            <div class="table-responsive d-none d-md-block">
+            <!-- 1. DESKTOP VIEW: Data Table (1200px and up) -->
+            <div class="table-responsive d-none d-xl-block">
                 <table class="table table-custom align-middle mb-0">
                     <thead>
                         <tr>
-                            <th class="ps-3 text-nowrap">@Localizer["ColumnFullName"]</th>
-                            <th class="text-nowrap">@Localizer["ColumnIcNumber"]</th>
-                            <th class="text-nowrap">@Localizer["ColumnPhoneNumber"]</th>
-                            <th class="text-nowrap">@Localizer["ColumnAddress"]</th>
-                            <th class="text-nowrap">@Localizer["ColumnMaritalStatus"]</th>
-                            <th class="text-nowrap">@Localizer["ColumnResidencyDuration"]</th>
-                            <th class="text-end pe-3 text-nowrap">@Localizer["ColumnStatus"]</th>
+                            <th scope="col" class="md-col-name">
+                                @Localizer["ColumnFullName"]
+                                <span class="md-th-sub">@Localizer["ColumnIcNumber"]</span>
+                            </th>
+                            <th scope="col">@Localizer["ColumnPhoneNumber"]</th>
+                            <th scope="col" class="md-col-address">@Localizer["ColumnAddress"]</th>
+                            <th scope="col">
+                                @Localizer["ColumnMaritalStatus"]
+                                <span class="md-th-sub">@Localizer["ColumnResidencyDuration"]</span>
+                            </th>
+                            <th scope="col">@Localizer["ColumnStatus"]</th>
+                            @if (canViewDependents)
+                            {
+                                <th scope="col" class="text-end">@T("ActionDependents", "Dependents")</th>
+                            }
                         </tr>
                     </thead>
                     <tbody>
                         @foreach (var user in Model.RegisteredUsers)
                         {
                             <tr>
-                                <td class="ps-3 fw-medium text-nowrap">@user.FullName</td>
-                                <td class="text-nowrap"><code>@user.IcNumber</code></td>
+                                <td>
+                                    <span class="md-name">@user.FullName</span>
+                                    <code class="md-ic">@Model.MaskIc(user.IcNumber)</code>
+                                </td>
                                 <td class="text-nowrap">
                                     @if (!string.IsNullOrEmpty(user.PhoneNumber))
                                     {
-                                        <a href="tel:@user.PhoneNumber" class="text-decoration-none">
-                                            <i class="bi bi-telephone me-1 text-muted"></i>@user.PhoneNumber
+                                        <a href="tel:@user.PhoneNumber" class="md-phone">
+                                            <i class="bi bi-telephone me-1" aria-hidden="true"></i>@user.PhoneNumber
                                         </a>
                                     }
                                     else
                                     {
-                                        <span class="text-muted small">N/A</span>
+                                        <span class="md-muted">N/A</span>
                                     }
                                 </td>
-                                <td><small class="text-muted">@user.CurrentAddress</small></td>
-                                <td class="text-nowrap">@user.MaritalStatus</td>
-                                <td class="text-nowrap">@user.ResidencyDurationYears @Localizer["YearsAbbr"]</td>
-                                <td class="text-end pe-3 text-nowrap">
+                                <td class="md-address">@user.CurrentAddress</td>
+                                <td>
+                                    <span class="d-block">@user.MaritalStatus</span>
+                                    <span class="md-sub">@user.ResidencyDurationYears @Localizer["YearsAbbr"]</span>
+                                </td>
+                                <td>
                                     @if (user.ApprovalStatus == "Approved")
                                     {
-                                        <span class="badge-approved text-nowrap d-inline-flex align-items-center"><i class="bi bi-check-circle me-1"></i> @Localizer["StatusApproved"]</span>
+                                        <span class="badge-approved md-status"><i class="bi bi-check-circle me-1" aria-hidden="true"></i> @Localizer["StatusApproved"]</span>
                                     }
                                     else if (user.ApprovalStatus == "Rejected")
                                     {
-                                        <span class="badge-rejected text-nowrap d-inline-flex align-items-center"><i class="bi bi-x-circle me-1"></i> @Localizer["StatusRejected"]</span>
+                                        <span class="badge-rejected md-status"><i class="bi bi-x-circle me-1" aria-hidden="true"></i> @Localizer["StatusRejected"]</span>
                                     }
                                     else
                                     {
-                                        <span class="badge-pending text-nowrap d-inline-flex align-items-center"><i class="bi bi-hourglass-split me-1"></i> @Localizer["StatusPending"]</span>
+                                        <span class="badge-pending md-status"><i class="bi bi-hourglass-split me-1" aria-hidden="true"></i> @Localizer["StatusPending"]</span>
                                     }
                                 </td>
+                                @if (canViewDependents)
+                                {
+                                    <td class="text-end">
+                                        <a asp-page="/Admin/Dependents" asp-route-id="@user.Id" class="btn btn-sm md-btn-quiet md-btn-icon" title="@T("ActionDependents", "Dependents")">
+                                            <i class="bi bi-people" aria-hidden="true"></i><span class="visually-hidden">@T("ActionDependents", "Dependents"): @user.FullName</span>
+                                        </a>
+                                    </td>
+                                }
                             </tr>
                         }
                     </tbody>
                 </table>
             </div>
 
-            <!-- 2. MOBILE VIEW: Stacked Cards List -->
-            <div class="d-md-none p-2">
+            <!-- 2. PHONE & TABLET VIEW: Card Grid (below 1200px) -->
+            <ul class="md-grid d-xl-none">
                 @foreach (var user in Model.RegisteredUsers)
                 {
-                    <div class="card mb-2 border shadow-sm rounded-3">
-                        <div class="card-body p-3">
-                            <div class="d-flex justify-content-between align-items-start mb-2">
-                                <div>
-                                    <h6 class="fw-bold mb-0 text-dark">@user.FullName</h6>
-                                    <small class="text-muted"><code class="fs-7">@user.IcNumber</code></small>
-                                </div>
-                                <div>
-                                    @if (user.ApprovalStatus == "Approved")
-                                    {
-                                        <span class="badge-approved small text-nowrap d-inline-flex align-items-center"><i class="bi bi-check-circle me-1"></i> @Localizer["StatusApproved"]</span>
-                                    }
-                                    else if (user.ApprovalStatus == "Rejected")
-                                    {
-                                        <span class="badge-rejected small text-nowrap d-inline-flex align-items-center"><i class="bi bi-x-circle me-1"></i> @Localizer["StatusRejected"]</span>
-                                    }
-                                    else
-                                    {
-                                        <span class="badge-pending small text-nowrap d-inline-flex align-items-center"><i class="bi bi-hourglass-split me-1"></i> @Localizer["StatusPending"]</span>
-                                    }
-                                </div>
+                    <li class="md-card">
+                        <div class="md-card-top">
+                            <div class="md-min">
+                                <h3 class="md-name">@user.FullName</h3>
+                                <code class="md-ic">@Model.MaskIc(user.IcNumber)</code>
                             </div>
+                            @if (user.ApprovalStatus == "Approved")
+                            {
+                                <span class="badge-approved md-status"><i class="bi bi-check-circle me-1" aria-hidden="true"></i> @Localizer["StatusApproved"]</span>
+                            }
+                            else if (user.ApprovalStatus == "Rejected")
+                            {
+                                <span class="badge-rejected md-status"><i class="bi bi-x-circle me-1" aria-hidden="true"></i> @Localizer["StatusRejected"]</span>
+                            }
+                            else
+                            {
+                                <span class="badge-pending md-status"><i class="bi bi-hourglass-split me-1" aria-hidden="true"></i> @Localizer["StatusPending"]</span>
+                            }
+                        </div>
 
-                            <p class="small text-muted mb-1">
-                                <i class="bi bi-telephone me-1"></i>
+                        <div class="md-details">
+                            <p>
+                                <i class="bi bi-telephone" aria-hidden="true"></i>
                                 @if (!string.IsNullOrEmpty(user.PhoneNumber))
                                 {
-                                    <a href="tel:@user.PhoneNumber" class="text-decoration-none">@user.PhoneNumber</a>
+                                    <a href="tel:@user.PhoneNumber" class="md-phone md-phone-touch">@user.PhoneNumber</a>
                                 }
                                 else
                                 {
                                     <span>N/A</span>
                                 }
                             </p>
-                            <p class="small text-muted mb-1"><i class="bi bi-geo-alt me-1"></i>@user.CurrentAddress</p>
-                            <p class="small text-muted mb-0">
-                                <i class="bi bi-heart me-1"></i>@user.MaritalStatus | <i class="bi bi-calendar-check me-1"></i>@user.ResidencyDurationYears @Localizer["YearsResidencyLabel"]
-                            </p>
+                            <p><i class="bi bi-geo-alt" aria-hidden="true"></i><span>@user.CurrentAddress</span></p>
                         </div>
-                    </div>
+
+                        <div class="md-card-bottom">
+                            <div class="md-meta">
+                                <span><i class="bi bi-heart" aria-hidden="true"></i> @user.MaritalStatus</span>
+                                <span><i class="bi bi-calendar-check" aria-hidden="true"></i> @user.ResidencyDurationYears @Localizer["YearsResidencyLabel"]</span>
+                            </div>
+                            @if (canViewDependents)
+                            {
+                                <a asp-page="/Admin/Dependents" asp-route-id="@user.Id" class="btn md-btn-quiet md-card-action">
+                                    <i class="bi bi-people" aria-hidden="true"></i>@T("ActionDependents", "Dependents")<span class="visually-hidden">: @user.FullName</span>
+                                </a>
+                            }
+                        </div>
+                    </li>
                 }
-            </div>
+            </ul>
+
+            if (Model.TotalPages > 1)
+            {
+                <nav class="md-pagination" aria-label="@T("PaginationLabel", "Member list pages")">
+                    @if (Model.PageNumber > 1)
+                    {
+                        <a class="btn md-btn-quiet" href="@Url.Page("/SuperUser/MemberDirectory", new { Model.SearchTerm, Model.StatusFilter, PageNumber = Model.PageNumber - 1 })">@T("PreviousPage", "Previous")</a>
+                    }
+                    else
+                    {
+                        <span class="btn md-btn-quiet disabled">@T("PreviousPage", "Previous")</span>
+                    }
+                    <span class="md-page-status">@(string.Format(T("PageStatus", "Page {0} of {1}"), Model.PageNumber, Model.TotalPages))</span>
+                    @if (Model.PageNumber < Model.TotalPages)
+                    {
+                        <a class="btn md-btn-quiet" href="@Url.Page("/SuperUser/MemberDirectory", new { Model.SearchTerm, Model.StatusFilter, PageNumber = Model.PageNumber + 1 })">@T("NextPage", "Next")</a>
+                    }
+                    else
+                    {
+                        <span class="btn md-btn-quiet disabled">@T("NextPage", "Next")</span>
+                    }
+                </nav>
+            }
         }
         else
         {
-            <div class="text-center py-4 px-3 text-muted">
-                <i class="bi bi-inbox display-6 d-block mb-2"></i>
-                <p class="mb-0 fs-6">@Localizer["NoRecordsFound"]</p>
+            <div class="md-empty">
+                <span class="md-mark" aria-hidden="true"><i class="bi bi-inbox"></i></span>
+                <p>@Localizer["NoRecordsFound"]</p>
             </div>
         }
-    </div>
+    </section>
 </div>

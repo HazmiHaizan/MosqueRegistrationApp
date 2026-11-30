@@ -378,8 +378,8 @@
                                         }
                                     </form>
 
-                                    <a asp-page="/Admin/Dependents" asp-route-id="@item.User.Id" class="btn btn-sm btn-icon btn-quiet">
-                                        <i class="bi bi-people" aria-hidden="true"></i>@Localizer["ActionDependents"]
+                                    <a asp-page="/Admin/Dependents" asp-route-id="@item.User.Id" class="btn btn-quiet span-6 text-nowrap">
+                                        <i class="bi bi-people me-1" aria-hidden="true"></i>@Localizer["ActionDependents"]
                                     </a>
 
                                     <a asp-page="/Admin/EditUser" asp-route-id="@item.User.Id" class="btn btn-quiet span-3">

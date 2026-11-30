@@ -45,6 +45,21 @@
   <data name="RelationshipSibling" xml:space="preserve">
     <value>Sibling</value>
   </data>
+  <data name="RelationshipFather" xml:space="preserve">
+    <value>Father</value>
+  </data>
+  <data name="RelationshipMother" xml:space="preserve">
+    <value>Mother</value>
+  </data>
+  <data name="RelationshipFatherInLaw" xml:space="preserve">
+    <value>Father-in-Law</value>
+  </data>
+  <data name="RelationshipMotherInLaw" xml:space="preserve">
+    <value>Mother-in-Law</value>
+  </data>
+  <data name="RelationshipGrandchild" xml:space="preserve">
+    <value>Grandchild</value>
+  </data>
   <data name="RelationshipOther" xml:space="preserve">
     <value>Other</value>
   </data>
@@ -71,5 +86,11 @@
   </data>
   <data name="ConfirmRemoveButton" xml:space="preserve">
     <value>Confirm Remove</value>
+  </data>
+  <data name="MessageRemoved" xml:space="preserve">
+    <value>Dependent Deleted Successfully</value>
+  </data>
+  <data name="MessageAdded" xml:space="preserve">
+    <value>Dependent Added Successfully</value>
   </data>
 </root>

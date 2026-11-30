@@ -1566,3 +1566,591 @@ h1, h2, h3 {
     font-size: 0.875rem;
     font-weight: 600;
 }
+
+.member-directory {
+    --md-line: #E8EEEA;
+    --md-tint: #F7FAF8;
+    --md-pending-tint: #FFFBEF;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.member-directory h1,
+.member-directory h2,
+.member-directory h3,
+.member-directory p,
+.member-directory dl,
+.member-directory dd,
+.member-directory ul {
+    margin: 0;
+}
+
+.member-directory .md-min {
+    min-width: 0;
+}
+
+/* ---------- Header ---------- */
+.member-directory .md-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+}
+
+/* Same arch shape as the navbar brand mark */
+.member-directory .md-mark {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 3rem;
+    height: 3.4rem;
+    padding-top: 0.25rem;
+    border-radius: 999px 999px var(--radius-sm) var(--radius-sm);
+    background-color: var(--emerald-dark);
+    color: var(--accent-gold);
+    font-size: 1.35rem;
+}
+
+.member-directory .md-title {
+    margin-bottom: 0.25rem;
+    font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.15rem);
+    color: var(--emerald-dark);
+}
+
+.member-directory .md-description {
+    max-width: 65ch;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+/* ---------- Panels ---------- */
+.member-directory .md-panel {
+    overflow: hidden;
+}
+
+.member-directory .md-panel-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 0.9rem 1.25rem;
+    border-bottom: 2px solid var(--accent-gold);
+}
+
+.member-directory .md-panel-title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.15rem;
+    line-height: 1.35;
+    color: var(--emerald-dark);
+}
+
+.member-directory .md-panel-title i {
+    color: var(--primary-emerald);
+}
+
+.member-directory .md-role,
+.member-directory .md-count {
+    padding: 0.25rem 0.75rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.member-directory .md-role {
+    border-color: var(--accent-gold);
+    background-color: #FBF3D5;
+    color: #5F4A06;
+}
+
+.member-directory .md-count {
+    background-color: var(--emerald-light);
+    color: var(--emerald-dark);
+}
+
+/* ---------- Buttons ---------- */
+.member-directory .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.member-directory .md-btn-quiet {
+    --bs-btn-color: var(--emerald-dark);
+    --bs-btn-bg: var(--surface-white);
+    --bs-btn-border-color: var(--border-color);
+    --bs-btn-hover-color: var(--emerald-dark);
+    --bs-btn-hover-bg: var(--emerald-light);
+    --bs-btn-hover-border-color: var(--primary-emerald);
+    --bs-btn-active-color: var(--emerald-dark);
+    --bs-btn-active-bg: var(--emerald-light);
+    --bs-btn-active-border-color: var(--primary-emerald);
+}
+
+.member-directory .md-btn-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    font-size: 1rem;
+}
+
+/* ---------- Own profile ---------- */
+.member-directory .md-identity {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.25rem;
+    background-color: var(--emerald-light);
+}
+
+.member-directory .md-who {
+    min-width: 0;
+}
+
+.member-directory .md-profile-name {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 1.15rem + 0.9vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--emerald-dark);
+    overflow-wrap: anywhere;
+}
+
+.member-directory .md-who-ic {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.6rem;
+    margin-top: 0.25rem;
+}
+
+/* Darker than --text-muted so it stays readable on the tint */
+.member-directory .md-who-ic dt {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #44564C;
+}
+
+.member-directory .md-who .md-ic {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.member-directory .md-family {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: 0.5rem;
+}
+
+.member-directory .md-family .btn {
+    min-height: 2.75rem;
+    padding-inline: 1.1rem;
+}
+
+.member-directory .md-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
+    padding: 1.25rem;
+}
+
+.member-directory .md-fact-address {
+    grid-column: 1 / -1;
+}
+
+.member-directory .md-facts dt {
+    margin-bottom: 0.15rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text-muted);
+}
+
+.member-directory .md-facts dd {
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--text-dark);
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Search and filter ---------- */
+.member-directory .md-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.9rem 1.25rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.member-directory .md-filters .form-control,
+.member-directory .md-filters .form-select,
+.member-directory .md-filters .btn {
+    min-height: 2.75rem;
+    font-size: 1rem; /* 16px stops iOS zooming on focus */
+}
+
+.member-directory .md-filters .form-control,
+.member-directory .md-filters .form-select {
+    background-color: var(--surface-white);
+}
+
+.member-directory .md-search .input-group-text {
+    border-right: 0;
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+    background-color: var(--surface-white);
+    color: var(--text-muted);
+}
+
+.member-directory .md-search .form-control {
+    padding-left: 0;
+    border-left: 0;
+}
+
+.member-directory .md-search:focus-within {
+    border-radius: var(--radius-sm);
+    box-shadow: 0 0 0 0.25rem rgba(13, 92, 58, 0.2);
+}
+
+.member-directory .md-search:focus-within .input-group-text,
+.member-directory .md-search:focus-within .form-control {
+    border-color: var(--primary-emerald);
+    box-shadow: none;
+}
+
+.member-directory .md-filter-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.member-directory .md-filter-actions .btn {
+    flex: 1;
+    padding-inline: 1.5rem;
+    white-space: nowrap;
+}
+
+/* ---------- Shared member text ---------- */
+.member-directory .md-name {
+    display: block;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-dark);
+    overflow-wrap: anywhere;
+}
+
+.member-directory .md-ic {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    letter-spacing: 0.03em;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.member-directory .md-phone {
+    font-weight: 600;
+    text-decoration: none;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+}
+
+.member-directory .md-phone:hover {
+    text-decoration: underline;
+}
+
+.member-directory .md-muted {
+    color: var(--text-muted);
+}
+
+.member-directory .md-sub {
+    display: block;
+    font-size: 0.825rem;
+    color: var(--text-muted);
+}
+
+.member-directory .md-status {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    font-size: 0.775rem;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+/* ---------- Table (1200px and up) ---------- */
+.member-directory .table-custom {
+    --bs-table-bg: transparent;
+    border-radius: 0;
+}
+
+.member-directory .table-custom th {
+    padding-block: 0.7rem;
+    border-bottom: 1px solid var(--border-color);
+    background-color: var(--md-tint);
+    font-size: 0.8rem;
+    line-height: 1.35;
+    color: var(--emerald-dark);
+    vertical-align: bottom;
+}
+
+.member-directory .table-custom .md-th-sub {
+    display: block;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.member-directory .table-custom th,
+.member-directory .table-custom td {
+    padding-inline: 0.75rem;
+}
+
+.member-directory .table-custom th:first-child,
+.member-directory .table-custom td:first-child {
+    padding-left: 1.25rem;
+}
+
+.member-directory .table-custom th:last-child,
+.member-directory .table-custom td:last-child {
+    padding-right: 1.25rem;
+}
+
+.member-directory .table-custom td {
+    padding-block: 0.85rem;
+    border-color: var(--md-line);
+    font-size: 0.9rem;
+}
+
+.member-directory .table-custom tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.member-directory .table-custom tbody tr:hover {
+    background-color: var(--md-tint);
+}
+
+/* Gold edge: this registration is still pending */
+.member-directory .table-custom tbody tr:has(.badge-pending) {
+    background-color: var(--md-pending-tint);
+}
+
+.member-directory .table-custom tr:has(.badge-pending) > td:first-child {
+    box-shadow: inset 4px 0 0 var(--accent-gold);
+}
+
+.member-directory .md-col-name {
+    width: 24%;
+}
+
+.member-directory .md-col-address {
+    width: 28%;
+}
+
+.member-directory .table-custom .md-address {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Member cards (below 1200px) ---------- */
+.member-directory .md-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: 0.75rem;
+    padding: 0.75rem;
+    background-color: var(--md-tint);
+    list-style: none;
+}
+
+.member-directory .md-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: var(--surface-white);
+}
+
+.member-directory .md-card:has(.badge-pending) {
+    border-left: 4px solid var(--accent-gold);
+}
+
+/* The badge drops below the name when space is tight */
+.member-directory .md-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem 0.75rem;
+}
+
+.member-directory .md-card-top .md-min {
+    flex: 1 1 9rem;
+}
+
+.member-directory .md-card .md-name {
+    font-family: var(--font-body);
+    font-size: 1rem;
+}
+
+.member-directory .md-details {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+}
+
+.member-directory .md-details p {
+    display: flex;
+    gap: 0.6rem;
+}
+
+.member-directory .md-details p + p {
+    margin-top: 0.35rem;
+}
+
+/* Larger tap area without changing the line spacing */
+.member-directory .md-phone-touch {
+    margin-block: -0.5rem;
+    padding-block: 0.5rem;
+}
+
+/* Pushed to the bottom so cards in a row line up */
+.member-directory .md-card-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--md-line);
+}
+
+.member-directory .md-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.member-directory .md-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    background-color: var(--emerald-light);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--emerald-dark);
+}
+
+.member-directory .md-card-action {
+    width: 100%;
+    min-height: 2.75rem;
+    font-size: 0.9rem;
+}
+
+/* ---------- Empty state ---------- */
+.member-directory .md-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 3rem 1.25rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+/* ---------- Wider screens ---------- */
+@media (min-width: 768px) {
+    .member-directory .md-identity {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .member-directory .md-family {
+        display: flex;
+        flex-shrink: 0;
+    }
+
+    .member-directory .md-filters {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .member-directory .md-search {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (min-width: 992px) {
+    .member-directory {
+        gap: 1.5rem;
+    }
+
+    .member-directory .md-facts {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 2fr);
+    }
+
+    .member-directory .md-fact-address {
+        grid-column: auto;
+    }
+
+    .member-directory .md-filters {
+        grid-template-columns: minmax(0, 1fr) 14rem auto;
+    }
+
+    .member-directory .md-search {
+        grid-column: auto;
+    }
+}
+
+/* ---------- Search hint and pagination ---------- */
+.member-directory .md-search-help {
+    grid-column: 1 / -1;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* Phones: page number on top, two equal buttons below */
+.member-directory .md-pagination {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.member-directory .md-pagination .btn {
+    min-height: 2.75rem;
+}
+
+.member-directory .md-page-status {
+    grid-column: 1 / -1;
+    order: -1;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+@media (min-width: 576px) {
+    .member-directory .md-pagination {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+    }
+
+    .member-directory .md-pagination .btn {
+        min-width: 7.5rem;
+    }
+
+    .member-directory .md-page-status {
+        order: 0;
+    }
+}
