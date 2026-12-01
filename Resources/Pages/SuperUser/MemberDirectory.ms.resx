@@ -31,7 +31,7 @@
     <value>Ditolak</value>
   </data>
   <data name="FilterButton" xml:space="preserve">
-    <value>Tapis</value>
+    <value>Cari</value>
   </data>
   <data name="ResetButton" xml:space="preserve">
     <value>Set Semula</value>

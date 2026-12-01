@@ -31,7 +31,7 @@
     <value>Rejected</value>
   </data>
   <data name="FilterButton" xml:space="preserve">
-    <value>Filter</value>
+    <value>Search</value>
   </data>
   <data name="ResetButton" xml:space="preserve">
     <value>Reset</value>
