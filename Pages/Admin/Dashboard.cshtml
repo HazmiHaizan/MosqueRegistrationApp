@@ -13,6 +13,14 @@
         return text.ResourceNotFound ? fallback : text.Value;
     }
 
+    // Same resource keys as the Dependents page, e.g. "RelationshipChild"
+    string RelationshipName(string value) => T("Relationship" + value, value switch
+    {
+        "FatherInLaw" => "Father-in-law",
+        "MotherInLaw" => "Mother-in-law",
+        _ => value
+    });
+
     var messages = new Dictionary<string, string>
     {
         ["MsgApproved"] = "Member approved.",
@@ -86,13 +94,15 @@
                            asp-for="SearchTerm" 
                            class="form-control" 
                            placeholder="@Localizer["SearchPlaceholder"]"
-                           aria-label="@Localizer["SearchPlaceholder"]" />
+                           aria-label="@Localizer["SearchPlaceholder"]"
+                           aria-describedby="search-help" />
                 </div>
             </div>
             <div class="col-12 col-md-3 d-flex gap-2">
                 <button type="submit" class="btn btn-emerald flex-grow-1">@Localizer["FilterButton"]</button>
                 <a asp-page="/Admin/Dashboard" class="btn btn-quiet flex-grow-1 flex-md-grow-0">@Localizer["ResetButton"]</a>
             </div>
+            <p id="search-help" class="col-12 search-help">@T("DependentSearchHelp", "Searches members and their dependents by name or IC number.")</p>
         </form>
     </div>
 
@@ -135,6 +145,21 @@
                                     <td class="cell-member">
                                         <span class="member-name">@item.User.FullName</span>
                                         <span class="member-ic">@item.User.IcNumber</span>
+                                        @if (item.MatchedDependents.Count > 0)
+                                        {
+                                            <div class="dep-match">
+                                                <span class="dep-match-label"><i class="bi bi-people me-1" aria-hidden="true"></i>@T("MatchedDependentsLabel", "Matching dependents")</span>
+                                                <ul>
+                                                    @foreach (var person in item.MatchedDependents)
+                                                    {
+                                                        <li>
+                                                            <a asp-page="/Admin/Dependents" asp-route-id="@item.User.Id">@person.FullName</a>
+                                                            <span>(@RelationshipName(person.Relationship))</span>
+                                                        </li>
+                                                    }
+                                                </ul>
+                                            </div>
+                                        }
                                     </td>
                                     <td class="cell-contact">
                                         @if (!string.IsNullOrEmpty(item.User.PhoneNumber))
@@ -303,6 +328,22 @@
                                     }
                                 </div>
                             </div>
+
+                            @if (item.MatchedDependents.Count > 0)
+                            {
+                                <div class="dep-match">
+                                    <span class="dep-match-label"><i class="bi bi-people me-1" aria-hidden="true"></i>@T("MatchedDependentsLabel", "Matching dependents")</span>
+                                    <ul>
+                                        @foreach (var person in item.MatchedDependents)
+                                        {
+                                            <li>
+                                                <a asp-page="/Admin/Dependents" asp-route-id="@item.User.Id">@person.FullName</a>
+                                                <span>(@RelationshipName(person.Relationship))</span>
+                                            </li>
+                                        }
+                                    </ul>
+                                </div>
+                            }
 
                             <div class="member-details">
                                 <p>

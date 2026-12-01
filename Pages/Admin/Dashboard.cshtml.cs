@@ -77,7 +77,13 @@ namespace MosqueRegistrationApp.Pages.Admin
             public bool IsSuperUser { get; set; }
             public bool IsAdmin { get; set; }
             public bool IsCurrentAdmin { get; set; }
+
+            // Dependents of this member who match the search term
+            public IReadOnlyList<DependentMatch> MatchedDependents { get; set; } = Array.Empty<DependentMatch>();
         }
+
+        // Only what the list needs. Full details stay on the Dependents page.
+        public record DependentMatch(string FullName, string Relationship);
 
         public async Task OnGetAsync()
         {
@@ -98,13 +104,16 @@ namespace MosqueRegistrationApp.Pages.Admin
             var adminIds = await GetUserIdsInRoleAsync(Roles.Admin);
             var currentUserId = _userManager.GetUserId(User);
 
+            var matches = await FindMatchedDependentsAsync(users);
+
             RegisteredUsers = users
                 .Select(user => new AdminUserRowViewModel
                 {
                     User = user,
                     IsSuperUser = superUserIds.Contains(user.Id),
                     IsAdmin = adminIds.Contains(user.Id),
-                    IsCurrentAdmin = user.Id == currentUserId
+                    IsCurrentAdmin = user.Id == currentUserId,
+                    MatchedDependents = matches[user.Id].ToList()
                 })
                 .ToList();
         }
@@ -254,19 +263,78 @@ namespace MosqueRegistrationApp.Pages.Admin
             };
         }
 
+        // A member matches on their own name or IC number, or on a dependent's
         private IQueryable<ApplicationUser> GetSearchQuery()
         {
             IQueryable<ApplicationUser> query = _context.Users;
 
-            if (!string.IsNullOrWhiteSpace(SearchTerm))
+            if (string.IsNullOrWhiteSpace(SearchTerm)) return query;
+
+            var dependents = GetMatchingDependentsQuery();
+
+            if (TryGetIcDigits(out var digits))
             {
-                var term = SearchTerm.Trim().ToLower();
-                query = query.Where(u =>
-                    (u.FullName != null && u.FullName.ToLower().Contains(term)) ||
-                    (u.IcNumber != null && u.IcNumber.ToLower().Contains(term)));
+                return query.Where(u =>
+                    (u.IcNumber != null && u.IcNumber.Replace("-", "").Replace(" ", "").Contains(digits)) ||
+                    dependents.Any(d => d.HeadUserId == u.Id));
             }
 
-            return query;
+            // Lower case on both sides, because PostgreSQL matching is case-sensitive
+            var name = SearchTerm.ToLower();
+
+            return query.Where(u =>
+                (u.FullName != null && u.FullName.ToLower().Contains(name)) ||
+                (u.IcNumber != null && u.IcNumber.ToLower().Contains(name)) ||
+                dependents.Any(d => d.HeadUserId == u.Id));
+        }
+
+        // Call only when there is a search term
+        private IQueryable<Dependent> GetMatchingDependentsQuery()
+        {
+            if (TryGetIcDigits(out var digits))
+            {
+                // Dependents' IC numbers are stored as digits only
+                return _context.Dependents.Where(d => d.IcNumber.Contains(digits));
+            }
+
+            var name = SearchTerm.ToLower();
+            return _context.Dependents.Where(d => d.FullName.ToLower().Contains(name));
+        }
+
+        // True when the term is an IC number or part of one, with or without dashes
+        private bool TryGetIcDigits(out string digits)
+        {
+            digits = SearchTerm.Replace("-", "").Replace(" ", "");
+            return digits.Length > 0 && digits.All(char.IsAsciiDigit);
+        }
+
+        // One query for all the members on this page
+        private async Task<ILookup<string, DependentMatch>> FindMatchedDependentsAsync(IList<ApplicationUser> users)
+        {
+            if (SearchTerm == null || users.Count == 0)
+            {
+                return Enumerable.Empty<DependentMatch>().ToLookup(m => string.Empty);
+            }
+
+            var userIds = users.Select(u => u.Id).ToList();
+
+            var found = await GetMatchingDependentsQuery()
+                .Where(d => userIds.Contains(d.HeadUserId))
+                .OrderBy(d => d.FullName)
+                .ThenBy(d => d.Id)
+                .Select(d => new { d.HeadUserId, d.FullName, d.Relationship })
+                .ToListAsync();
+
+            if (found.Count > 0)
+            {
+                // Records who saw family members' names, without logging the search term
+                _logger.LogInformation(
+                    "Admin {AdminId} saw matching dependents of users {UserIds} in search results",
+                    _userManager.GetUserId(User),
+                    string.Join(", ", found.Select(f => f.HeadUserId).Distinct()));
+            }
+
+            return found.ToLookup(f => f.HeadUserId, f => new DependentMatch(f.FullName, f.Relationship));
         }
 
         private IQueryable<ApplicationUser> GetFilteredUsersQuery()

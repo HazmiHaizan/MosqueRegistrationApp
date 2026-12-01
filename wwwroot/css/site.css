@@ -2154,3 +2154,120 @@ h1, h2, h3 {
         order: 0;
     }
 }
+
+/* ==========================================================
+   Dependent search: Admin Dashboard and Member Directory
+   ========================================================== */
+
+.admin-dashboard .search-help {
+    margin: 0;
+    padding-inline: calc(var(--bs-gutter-x) * 0.5 + 0.25rem);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.admin-dashboard .dep-match {
+    margin-top: 0.5rem;
+    padding: 0.5rem 0.65rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--emerald-light);
+    font-size: 0.825rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.admin-dashboard .dep-match-label {
+    display: block;
+    font-weight: 700;
+    color: var(--emerald-dark);
+}
+
+.admin-dashboard .dep-match ul {
+    margin: 0.25rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.admin-dashboard .dep-match li + li {
+    margin-top: 0.25rem;
+}
+
+.admin-dashboard .dep-match a {
+    font-weight: 600;
+    text-underline-offset: 3px;
+}
+
+.admin-dashboard .dep-match li span {
+    color: var(--text-muted);
+}
+
+.member-directory .md-match {
+    margin-top: 0.5rem;
+    padding: 0.5rem 0.65rem;
+    border: 1px solid #CFE3D6;
+    border-radius: var(--radius-sm);
+    background-color: var(--emerald-light);
+    font-size: 0.825rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+/* The card layout already spaces its sections */
+.member-directory .md-card > .md-match {
+    margin-top: 0;
+}
+
+.member-directory .md-match-label {
+    display: block;
+    font-weight: 700;
+    color: var(--emerald-dark);
+}
+
+.member-directory .md-match ul {
+    margin-top: 0.25rem;
+    padding: 0;
+    list-style: none;
+}
+
+.member-directory .md-match li + li {
+    margin-top: 0.25rem;
+}
+
+.member-directory .md-match a {
+    font-weight: 600;
+    text-underline-offset: 3px;
+}
+
+/* Darker than --text-muted so it stays readable on the tint */
+.member-directory .md-match li span {
+    color: #44564C;
+}
+
+.hero-emblems {
+    flex-wrap: wrap;
+}
+
+.hero-emblem-img {
+    height: 54px;
+    width: auto;
+    max-width: 110px;
+    object-fit: contain;
+    background-color: rgba(255, 255, 255, 0.92);
+    padding: 4px 8px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+@media (max-width: 575.98px) {
+    .hero-emblems {
+        justify-content: center;
+    }
+
+    .hero-emblem-img {
+        height: 46px;
+    }
+}
+
+.warning-label{
+    color:red;
+}

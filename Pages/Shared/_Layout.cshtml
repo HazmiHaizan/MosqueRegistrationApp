@@ -31,7 +31,11 @@
             <div class="container px-3">
                 <!-- Brand Icon & Name -->
                 <a class="navbar-brand d-flex align-items-center me-2 me-lg-3" asp-page="/Index">
-                    <span class="brand-icon me-2"><i class="bi bi-moon-stars-fill text-gold fs-5" aria-hidden="true"></i></span>
+                    <img src="~/images/masjid-logo.jpeg"
+                        asp-append-version="true"
+                        alt="@Localizer["BrandName"]"
+                        class="me-2 rounded"
+                        style="height: 40px; width: auto; object-fit: contain;" />
                     <span class="brand-text">@Localizer["BrandName"]</span>
                 </a>
 

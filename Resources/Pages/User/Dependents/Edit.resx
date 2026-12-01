@@ -87,4 +87,7 @@
   <data name="CancelButton" xml:space="preserve">
     <value>Cancel</value>
   </data>
+  <data name="AgeRestrictionLabel" xml:space="preserve">
+    <value>* Only for dependents aged 18 and under</value>
+  </data>
 </root>

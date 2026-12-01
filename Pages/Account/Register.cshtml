@@ -34,7 +34,22 @@
                         </div>
                         <div class="col-12 col-md-6">
                             <label asp-for="Input.Password" class="form-label fw-semibold fs-6">@Localizer["PasswordLabel"]</label>
-                            <input asp-for="Input.Password" type="password" class="form-control form-control-lg fs-6" placeholder="@Localizer["PasswordPlaceholder"]" required autocomplete="new-password" />
+                            <div class="input-group input-group-lg">
+                                <input asp-for="Input.Password"
+                                    id="registerPasswordInput"
+                                    type="password"
+                                    class="form-control fs-6"
+                                    placeholder="@Localizer["PasswordPlaceholder"]"
+                                    required
+                                    autocomplete="new-password" />
+                                <button type="button"
+                                        id="toggleRegisterPasswordBtn"
+                                        class="btn btn-outline-secondary bg-light text-muted px-3"
+                                        aria-label="Show password"
+                                        aria-pressed="false">
+                                    <i id="toggleRegisterPasswordIcon" class="bi bi-eye fs-5" aria-hidden="true"></i>
+                                </button>
+                            </div>
                         </div>
                     </div>
 
@@ -112,3 +127,26 @@
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <script>
+        (function () {
+            const btn = document.getElementById('toggleRegisterPasswordBtn');
+            const input = document.getElementById('registerPasswordInput');
+            const icon = document.getElementById('toggleRegisterPasswordIcon');
+
+            if (!btn || !input || !icon) return;
+
+            btn.addEventListener('click', function () {
+                const isHidden = input.type === 'password';
+                input.type = isHidden ? 'text' : 'password';
+
+                btn.setAttribute('aria-pressed', String(isHidden));
+                btn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+
+                icon.classList.toggle('bi-eye', !isHidden);
+                icon.classList.toggle('bi-eye-slash', isHidden);
+            });
+        })();
+    </script>
+}

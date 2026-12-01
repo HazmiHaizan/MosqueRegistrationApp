@@ -13,6 +13,14 @@
         return text.ResourceNotFound ? fallback : text.Value;
     }
 
+    // Uses "Relationship{Value}" entries from this page's resource files
+    string RelationshipName(string value) => T("Relationship" + value, value switch
+    {
+        "FatherInLaw" => "Father-in-law",
+        "MotherInLaw" => "Mother-in-law",
+        _ => value
+    });
+
     // /Admin/Dependents only admits admins, so Super Users aren't offered the link
     var canViewDependents = User.IsInRole("Admin");
 }
@@ -112,7 +120,7 @@
                 <button type="submit" class="btn btn-emerald">@Localizer["FilterButton"]</button>
                 <a asp-page="/SuperUser/MemberDirectory" class="btn md-btn-quiet">@Localizer["ResetButton"]</a>
             </div>
-            <p id="md-search-help" class="md-search-help">@T("SearchHelp", "For IC numbers, enter all 12 digits or the last 4.")</p>
+            <p id="md-search-help" class="md-search-help">@T("DependentSearchHelp", "Searches members and their dependents. Dependent names need at least 3 letters. For IC numbers, enter all 12 digits or the last 4.")</p>
         </form>
 
         @if (Model.RegisteredUsers != null && Model.RegisteredUsers.Count > 0)
@@ -146,6 +154,28 @@
                                 <td>
                                     <span class="md-name">@user.FullName</span>
                                     <code class="md-ic">@Model.MaskIc(user.IcNumber)</code>
+                                    @if (Model.MatchedDependents[user.Id].Any())
+                                    {
+                                        <div class="md-match">
+                                            <span class="md-match-label"><i class="bi bi-people me-1" aria-hidden="true"></i>@T("MatchedDependentsLabel", "Matching dependents")</span>
+                                            <ul>
+                                                @foreach (var person in Model.MatchedDependents[user.Id])
+                                                {
+                                                    <li>
+                                                        @if (canViewDependents)
+                                                        {
+                                                            <a asp-page="/Admin/Dependents" asp-route-id="@user.Id">@person.FullName</a>
+                                                        }
+                                                        else
+                                                        {
+                                                            <strong>@person.FullName</strong>
+                                                        }
+                                                        <span>(@RelationshipName(person.Relationship))</span>
+                                                    </li>
+                                                }
+                                            </ul>
+                                        </div>
+                                    }
                                 </td>
                                 <td class="text-nowrap">
                                     @if (!string.IsNullOrEmpty(user.PhoneNumber))
@@ -215,6 +245,29 @@
                                 <span class="badge-pending md-status"><i class="bi bi-hourglass-split me-1" aria-hidden="true"></i> @Localizer["StatusPending"]</span>
                             }
                         </div>
+
+                        @if (Model.MatchedDependents[user.Id].Any())
+                        {
+                            <div class="md-match">
+                                <span class="md-match-label"><i class="bi bi-people me-1" aria-hidden="true"></i>@T("MatchedDependentsLabel", "Matching dependents")</span>
+                                <ul>
+                                    @foreach (var person in Model.MatchedDependents[user.Id])
+                                    {
+                                        <li>
+                                            @if (canViewDependents)
+                                            {
+                                                <a asp-page="/Admin/Dependents" asp-route-id="@user.Id">@person.FullName</a>
+                                            }
+                                            else
+                                            {
+                                                <strong>@person.FullName</strong>
+                                            }
+                                            <span>(@RelationshipName(person.Relationship))</span>
+                                        </li>
+                                    }
+                                </ul>
+                            </div>
+                        }
 
                         <div class="md-details">
                             <p>

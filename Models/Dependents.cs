@@ -51,8 +51,7 @@ namespace MosqueRegistrationApp.Models
         // Stored values. Each needs a "Relationship{Value}" entry in the resource files.
         public static readonly IReadOnlyList<string> All = new[]
         {
-            "Spouse", "Child", "Father", "Mother", "FatherInLaw",
-            "MotherInLaw", "Grandchild", "Sibling", "Other"
+            "Child","Grandchild", "Sibling", "Other"
         };
     }
 }

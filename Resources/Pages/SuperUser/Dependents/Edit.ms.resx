@@ -87,4 +87,7 @@
   <data name="CancelButton" xml:space="preserve">
     <value>Batal</value>
   </data>
+  <data name="AgeRestrictionLabel" xml:space="preserve">
+    <value>* Hanya untuk tanggungan yang berumur 18 tahun dan kebawah sahaja</value>
+  </data>
 </root>
