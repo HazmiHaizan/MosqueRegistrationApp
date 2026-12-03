@@ -13,42 +13,57 @@
 
         <h1 class="hero-title">@Localizer["HeroTitle"]</h1>
         <p class="hero-subtitle">@Localizer["HeroSubtitle"]</p>
-        
-        @if (!User.Identity.IsAuthenticated)
-        {
-            <!-- Stacked on phones, inline from 576px up -->
-            <div class="hero-actions">
-                <a asp-page="/Account/Register" class="btn btn-gold rounded-pill shadow-sm">
-                    <i class="bi bi-person-plus-fill" aria-hidden="true"></i>@Localizer["RegisterAccount"]
-                </a>
-                <a asp-page="/Account/Login" class="btn btn-outline-light rounded-pill">
-                    <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>@Localizer["MemberLogin"]
-                </a>
+
+        <!-- Buttons on the left, official logos on the right (stacked + centred on phones) -->
+        <div class="hero-foot">
+            @if (!User.Identity.IsAuthenticated)
+            {
+                <!-- Stacked on phones, inline from 576px up -->
+                <div class="hero-actions">
+                    <a asp-page="/Account/Register" class="btn btn-gold rounded-pill shadow-sm">
+                        <i class="bi bi-person-plus-fill" aria-hidden="true"></i>@Localizer["RegisterAccount"]
+                    </a>
+                    <a asp-page="/Account/Login" class="btn btn-outline-light rounded-pill">
+                        <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>@Localizer["MemberLogin"]
+                    </a>
+                </div>
+            }
+            else
+            {
+                <div class="hero-actions">
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-page="/Admin/Dashboard" class="btn btn-gold rounded-pill shadow-sm">
+                            <i class="bi bi-speedometer2" aria-hidden="true"></i>@Localizer["GoToDashboard"]
+                        </a>
+                    }
+                    else if (User.IsInRole("SuperUser"))
+                    {
+                        <a asp-page="/SuperUser/MemberDirectory" class="btn btn-gold rounded-pill shadow-sm">
+                            <i class="bi bi-people" aria-hidden="true"></i>@Localizer["GoToDashboard"]
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-page="/User/Dashboard" class="btn btn-gold rounded-pill shadow-sm">
+                            <i class="bi bi-speedometer2" aria-hidden="true"></i>@Localizer["GoToDashboard"]
+                        </a>
+                    }
+                </div>
+            }
+
+            <!-- Official emblems: Jabatan Agama Islam Selangor + Jata Negeri Selangor -->
+            <div class="hero-emblems">
+                <img src="~/images/JAIS-Logo.png"
+                     alt="Jabatan Agama Islam Selangor (JAIS)"
+                     class="hero-emblem hero-emblem-jais"
+                     width="219" height="240" />
+                <img src="~/images/Jata_Negeri_Selangor_2025.png"
+                     alt="Jata Negeri Selangor"
+                     class="hero-emblem hero-emblem-jata"
+                     width="212" height="320" />
             </div>
-        }
-        else
-        {
-            <div class="hero-actions">
-                @if (User.IsInRole("Admin"))
-                {
-                    <a asp-page="/Admin/Dashboard" class="btn btn-gold rounded-pill shadow-sm">
-                        <i class="bi bi-speedometer2" aria-hidden="true"></i>@Localizer["GoToDashboard"]
-                    </a>
-                }
-                else if (User.IsInRole("SuperUser"))
-                {
-                    <a asp-page="/SuperUser/MemberDirectory" class="btn btn-gold rounded-pill shadow-sm">
-                        <i class="bi bi-people" aria-hidden="true"></i>@Localizer["GoToDashboard"]
-                    </a>
-                }
-                else
-                {
-                    <a asp-page="/User/Dashboard" class="btn btn-gold rounded-pill shadow-sm">
-                        <i class="bi bi-speedometer2" aria-hidden="true"></i>@Localizer["GoToDashboard"]
-                    </a>
-                }
-            </div>
-        }
+        </div>
     </div>
 
     <div class="hero-logo-badge">

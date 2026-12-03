@@ -2271,3 +2271,106 @@ h1, h2, h3 {
 .warning-label{
     color:red;
 }
+
+/* ---------- Typography & colour hierarchy ---------- */
+.hero-title {
+    letter-spacing: -0.015em;
+    line-height: 1.12;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.22);
+}
+
+.hero-subtitle {
+    margin-bottom: 2rem;
+    color: rgba(255, 255, 255, 0.78);
+    line-height: 1.65;
+}
+
+/* ---------- Buttons + emblems share one row ---------- */
+.hero-foot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.hero-foot .hero-actions {
+    width: 100%;
+    max-width: 22rem;
+}
+
+/* ---------- Emblems: two separate cards ---------- */
+.hero-emblems {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.hero-emblem {
+    display: block;
+    box-sizing: content-box;
+    width: auto;
+    height: 4.25rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid rgba(240, 220, 154, 0.55);
+    border-radius: var(--radius-md);
+    background-color: rgba(255, 255, 255, 0.97);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    object-fit: contain;
+}
+
+/* Jata is tall and narrow, so it gets slightly more height */
+.hero-emblem-jata {
+    height: 5rem;
+    padding-inline: 1.1rem;
+}
+
+@media (min-width: 576px) {
+    .hero-foot {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.25rem 2rem;
+    }
+
+    .hero-foot .hero-actions {
+        width: auto;
+        max-width: none;
+    }
+}
+
+@media (min-width: 992px) {
+    .hero-foot {
+        justify-content: space-between;
+    }
+
+    .hero-emblems {
+        margin-left: auto;
+        margin-right: 1rem;
+        gap: 1.25rem;
+    }
+
+    .hero-emblem {
+        height: 4.75rem;
+    }
+
+    .hero-emblem-jata {
+        height: 5.5rem;
+    }
+}
+
+/* Very narrow phones: keep both cards inside the hero */
+@media (max-width: 359.98px) {
+    .hero-emblems {
+        gap: 0.65rem;
+    }
+
+    .hero-emblem {
+        height: 3.25rem;
+        padding: 0.5rem 0.6rem;
+    }
+
+    .hero-emblem-jata {
+        height: 3.75rem;
+    }
+}
