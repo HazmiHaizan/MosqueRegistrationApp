@@ -91,7 +91,13 @@
 
                     <div class="mb-3">
                         <label asp-for="Input.CurrentAddress" class="form-label fw-semibold fs-6">@Localizer["CurrentAddressLabel"]</label>
-                        <textarea asp-for="Input.CurrentAddress" class="form-control fs-6" rows="3" placeholder="@Localizer["CurrentAddressPlaceholder"]" required autocomplete="street-address"></textarea>
+                        <textarea asp-for="Input.CurrentAddress"
+                                id="currentAddressInput"
+                                class="form-control fs-6"
+                                rows="3"
+                                placeholder="@Localizer["CurrentAddressPlaceholder"]"
+                                required
+                                autocomplete="street-address"></textarea>
                     </div>
 
                     <div class="row g-2 g-sm-3 mb-4">
@@ -146,6 +152,25 @@
 
                 icon.classList.toggle('bi-eye', !isHidden);
                 icon.classList.toggle('bi-eye-slash', isHidden);
+            });
+        })();
+
+        (function () {
+            const addressInput = document.getElementById('currentAddressInput');
+            if (!addressInput) return;
+
+            // Block pressing Enter
+            addressInput.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                }
+            });
+
+            // Strip any newlines if the user pastes multi-line text
+            addressInput.addEventListener('input', function () {
+                if (/[\r\n]/.test(this.value)) {
+                    this.value = this.value.replace(/[\r\n]+/g, ' ');
+                }
             });
         })();
     </script>

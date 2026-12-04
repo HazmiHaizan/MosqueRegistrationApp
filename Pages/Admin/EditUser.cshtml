@@ -51,8 +51,13 @@
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label fw-semibold fs-6">@Localizer["CurrentAddressLabel"]</label>
-                        <textarea asp-for="Input.CurrentAddress" class="form-control fs-6" rows="3" required autocomplete="street-address"></textarea>
+                        <label asp-for="Input.CurrentAddress" class="form-label fw-semibold fs-6">@Localizer["CurrentAddressLabel"]</label>
+                        <textarea asp-for="Input.CurrentAddress"
+                                id="currentAddressInput"
+                                class="form-control fs-6"
+                                rows="3"
+                                required
+                                autocomplete="street-address"></textarea>
                     </div>
 
                     <div class="row g-2 g-sm-3 mb-4">
@@ -91,3 +96,24 @@
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <script>
+        (function () {
+            const addressInput = document.getElementById('currentAddressInput');
+            if (!addressInput) return;
+
+            addressInput.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                }
+            });
+
+            addressInput.addEventListener('input', function () {
+                if (/[\r\n]/.test(this.value)) {
+                    this.value = this.value.replace(/[\r\n]+/g, ' ');
+                }
+            });
+        })();
+    </script>
+}
